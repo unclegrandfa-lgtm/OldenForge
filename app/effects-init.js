@@ -1,0 +1,1 @@
+CombatEffects.install(Engine);

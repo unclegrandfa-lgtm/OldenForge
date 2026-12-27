@@ -1,0 +1,12 @@
+/* SPDX-License-Identifier: MIT — 1.6.1 subclass activation and strike preview. */
+.build-strike-preview{display:flex;align-items:center;gap:18px;flex:none;padding:8px 12px;border-bottom:1px solid #6b7150;background:#b5a15b0c;min-height:54px;box-sizing:border-box}
+.strike-preview-total{flex:1;min-width:0}.strike-preview-total>small{display:block;color:#9eb18d;font-size:11px;line-height:1.3}
+.strike-preview-total>strong{display:block;color:#e5ca8f;font-size:23px;line-height:1.15;font-weight:750;margin-top:3px;font-variant-numeric:tabular-nums}
+.strike-preview-total>strong>span{font-size:11px;font-weight:400;color:#9eb18d;margin-left:5px}
+.strike-preview-bonuses{display:flex;gap:20px;align-items:center;flex:none}.strike-preview-bonuses>div{min-width:90px}
+.strike-preview-bonuses small{display:block;font-size:10px;color:#92a782;line-height:1.2}.strike-preview-bonuses strong{display:block;margin-top:4px;font-size:13px;font-weight:650;color:#cfdaac;line-height:1.2}
+.build-strike-preview>.icon-btn{width:28px;height:28px;padding:0;min-height:28px;display:grid;place-items:center;flex:none;font-size:18px;line-height:1;color:#d4be86}
+.subclass-status{padding:10px 12px;border:1px solid #8e895c;border-radius:5px;margin:12px 0;background:#b4a75d13}
+.subclass-status strong{display:block;color:#e0c58c;font-size:15px;line-height:1.3}.subclass-status span{display:block;color:#b1c19d;font-size:12px;line-height:1.5;margin-top:5px}
+@media(max-width:1100px){.build-strike-preview{gap:10px}.strike-preview-bonuses{gap:12px}.strike-preview-bonuses>div{min-width:72px}.strike-preview-total>strong>span{display:none}.strike-preview-total>strong{font-size:21px}}
+@media(max-width:850px){.build-strike-preview{padding:7px 9px;min-height:54px;gap:8px;flex-wrap:wrap}.strike-preview-total{flex-basis:100px}.strike-preview-total>small{font-size:9px}.strike-preview-total>strong{font-size:19px}.strike-preview-bonuses{gap:8px}.strike-preview-bonuses>div{min-width:58px}.strike-preview-bonuses small{font-size:9px}.strike-preview-bonuses strong{font-size:11px}.build-strike-preview>.icon-btn{height:25px;width:25px;min-height:25px}}

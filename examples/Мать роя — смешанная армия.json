@@ -1,0 +1,85 @@
+{
+  "schema": 1,
+  "name": "Мать роя — смешанная армия",
+  "sides": [
+    {
+      "hero": "niev",
+      "unit": "hive-queen-upg",
+      "count": 8,
+      "level": 1,
+      "stats": {
+        "attack": 4,
+        "defence": 0,
+        "spellPower": 2,
+        "intelligence": 1
+      },
+      "skills": {
+        "skill-faction-demons": 1,
+        "skill-assault": 1
+      },
+      "perks": [],
+      "talents": [],
+      "subclass": "",
+      "equipment": {},
+      "armyFactions": [],
+      "attackMode": "melee",
+      "lucky": "auto",
+      "luck": 0,
+      "morale": 0,
+      "damageBonus": 0,
+      "reduction": 0,
+      "active": {},
+      "hiveAllies": 0,
+      "specialization": true,
+      "projectGrowth": false
+    },
+    {
+      "hero": "ister",
+      "unit": "angel",
+      "count": 10,
+      "level": 1,
+      "stats": {
+        "attack": 2,
+        "defence": 3,
+        "spellPower": 1,
+        "intelligence": 1
+      },
+      "skills": {
+        "skill-faction-humans": 1,
+        "skill-logistic": 1
+      },
+      "perks": [],
+      "talents": [],
+      "subclass": "",
+      "equipment": {},
+      "armyFactions": [
+        "undead",
+        "nature",
+        "dungeon",
+        "unfrozen"
+      ],
+      "attackMode": "melee",
+      "lucky": "auto",
+      "luck": 0,
+      "morale": 0,
+      "damageBonus": 0,
+      "reduction": 0,
+      "active": {},
+      "hiveAllies": 0,
+      "specialization": true,
+      "projectGrowth": false
+    }
+  ],
+  "context": {
+    "legacy": false,
+    "noRetaliation": false
+  },
+  "magic": {
+    "spell": "primal-1-magic-thunderbolt",
+    "level": 1,
+    "power": 10,
+    "bonus": 0,
+    "resistance": 0,
+    "linked": true
+  }
+}

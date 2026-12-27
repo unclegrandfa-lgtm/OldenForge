@@ -1,0 +1,73 @@
+/* SPDX-License-Identifier: MIT — release 1.6 */
+.stat-editor .editable-stat output,.builder-sidebar .editable-stat output,.stat-editor-compact .editable-stat>output{font-weight:750;color:#f0d7a1}
+.editable-stat output small{font-weight:400}
+.builder-sidebar .editable-stat{grid-template-columns:22px minmax(0,1fr) 56px 79px;gap:6px}
+.builder-sidebar .editable-stat>span{overflow:hidden;text-overflow:ellipsis}
+.builder-sidebar .editable-stat output{font-size:17px}
+.builder-sidebar .editable-stat output small{font-size:10px;margin-left:4px}
+.combat-stats-caption{display:flex;justify-content:flex-end;gap:18px;padding:7px 12px 0;color:#91a989;font-size:10px}
+.combat-stats-caption>span{width:53px;text-align:center}.combat-stats-caption>strong{width:48px;text-align:right;font-weight:600;color:#c4cba2}
+.combat-hero-stats>label{grid-template-columns:19px minmax(0,1fr) 53px 48px;gap:5px}
+.combat-hero-stats input{width:53px}
+.combat-hero-stats output{font-size:16px;line-height:1.2;font-weight:750;color:#f0d7a1;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.editable-stat input[type=number]::-webkit-inner-spin-button,.combat-hero-stats input[type=number]::-webkit-inner-spin-button{appearance:none;margin:0}
+.editable-stat input[type=number],.combat-hero-stats input[type=number]{appearance:textfield}
+.journal-icon{display:grid;place-items:center;flex:none;width:25px;height:25px;min-height:25px;padding:0;border:1px solid #7f8256;border-radius:4px;background:#a2994d16;color:#dbc48b;font-size:18px;line-height:1;cursor:pointer;margin-left:4px}
+.results>.panel-heading{gap:7px}.results>.panel-heading .tag{margin-left:auto}
+.hero-army-context>summary{padding:9px 10px;font-size:12px;line-height:1.3;color:#b9c9a1;cursor:pointer;border-bottom:1px solid #344563;background:#9c9b4810}
+.combatant-scroll>.field{margin:8px 10px 0;display:grid;grid-template-columns:90px minmax(0,1fr);align-items:center;gap:7px}
+.combatant-scroll>.field>span{font-size:11px}
+.layout-v14 .combatant-scroll>.field select{height:30px;min-height:30px;font-size:13px;padding:4px 7px}
+.battle-artifacts{margin-left:auto}.battle-viewport .build-link:not(.battle-artifacts){margin-left:5px}
+.battle-viewport .swap-button{margin-left:8px;white-space:nowrap}
+.hero-attack-controls{padding:10px 11px 12px;border-bottom:1px solid #384867;background:#b9a45b0a}
+.hero-attack-caption{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.hero-attack-caption>img{width:40px;height:40px;object-fit:contain}
+.hero-attack-caption strong{display:block;color:#e4cc93;font-size:16px}
+.hero-attack-caption small{display:block;font-size:11px;color:#a6b595;margin-top:3px}
+.hero-attack-controls .field{min-width:0}.hero-attack-controls .field>span{font-size:11px;line-height:1.3}
+.hero-attack-controls input,.hero-attack-controls select{width:100%;min-width:0;box-sizing:border-box;font-size:13px;min-height:31px;height:31px;padding:5px 7px}
+.hero-attack-controls>.two{gap:8px;grid-template-columns:68px minmax(0,1fr)}
+.hero-skill-indicator{display:flex;gap:6px;align-items:center;font-size:11px;color:#a6b595;margin-top:10px;flex-wrap:wrap}
+.hero-skill-indicator strong{color:#d1d9b7;font-weight:600}.hero-skill-indicator button{margin-left:auto;padding:2px 3px;font-size:11px}
+.hero-extra{margin-top:9px;font-size:11px;color:#9eb392}.hero-extra summary{cursor:pointer}.hero-extra>.field{margin-top:8px}.hero-extra>small{display:block;font-size:10px;line-height:1.4;margin-top:7px}
+.hero-attack-controls+.combat-unit .compact-unit-pick>img{width:42px;height:42px}.hero-attack-controls+.combat-unit{padding-block:7px}
+.hero-attack-controls+.combat-unit .unit-stat-column{gap:1px}.hero-attack-controls+.combat-unit .unit-stat-column>div{min-height:15px}
+.hero-strike-badge{border:1px solid #9a8b57;color:#d9c181;border-radius:5px;padding:5px 8px;white-space:nowrap;font-size:13px}
+.hero-formula-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:17px 0 0}
+.hero-formula-cards>div{background:#1b2f45;border:1px solid #51597e;border-radius:5px;padding:9px 10px;min-width:0}
+.hero-formula-cards small{display:block;font-size:11px;color:#a5b88d;line-height:1.3}
+.hero-formula-cards strong{display:block;font-size:23px;margin-top:5px;color:#e2c78c;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;line-height:1.2}
+.hero-rule-note{font-size:12px;line-height:1.45;color:#9db28e;margin-top:12px}
+.hero-effect-list{display:grid;gap:6px;margin-top:15px}
+.hero-effect-list>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:7px 9px;border-left:2px solid #a4915f;background:#a19b4c0c;font-size:12px;line-height:1.4}
+.hero-effect-list>div>span{min-width:0}.hero-effect-list strong{font-weight:650;color:#d6dca5;text-align:right;max-width:160px}
+.hero-use-summary{display:flex;align-items:center;justify-content:space-between;margin-top:12px;font-size:13px;color:#abbc99}.hero-use-summary strong{color:#dce1bd}
+.journal-button{margin-top:15px;font-size:12px;padding:8px 11px;width:100%;text-align:center;flex:none}
+.compact-journal{color:#c6d3ba}
+.journal-overview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.journal-overview>div{padding:9px 12px;background:#1d2e44;border:1px solid #445274;border-radius:5px}
+.journal-overview small{display:block;font-size:11px;color:#9fb38e;line-height:1.3}.journal-overview strong{display:block;margin-top:5px;font-size:16px;font-weight:650;color:#dec58c}
+.journal-pipeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:9px;margin-bottom:17px}
+.journal-pipeline>div{padding:10px 13px;border:1px solid #8a7f51;border-radius:5px;background:#aaa44f0a;min-width:0}
+.journal-pipeline small{font-size:12px;color:#b1bf9a;display:block}.journal-pipeline strong{font-size:25px;line-height:1.2;display:block;margin-top:5px;color:#e3c587;font-weight:700;overflow-wrap:anywhere}
+.journal-pipeline span{font-size:11px;line-height:1.4;color:#92a784;margin-top:7px;display:block;overflow-wrap:anywhere}
+.journal-section{border:1px solid #394867;border-radius:5px;margin-top:10px;overflow:hidden}
+.journal-section>summary{padding:10px 12px;cursor:pointer;background:#223249;font-size:13px;line-height:1.35;color:#c8d2ac}
+.journal-section>summary b{display:inline-block;margin-left:7px;background:#495072;color:#d9dfba;font-size:11px;line-height:1.2;padding:2px 5px;border-radius:3px;min-width:17px;text-align:center}
+.journal-table-wrap{overflow:auto}
+.journal-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px}
+.journal-table th{color:#9eaf8c;text-align:left;font-size:11px;font-weight:500;line-height:1.2;padding:9px 11px;border-bottom:1px solid #3f4c6c}
+.journal-table th:first-child{width:30%}.journal-table th:last-child{width:20%;text-align:right}
+.journal-table td{padding:9px 11px;vertical-align:top;border-bottom:1px solid #2c3f5b;line-height:1.4;overflow-wrap:anywhere}
+.journal-table tr:last-child td{border-bottom:0}.journal-table td:last-child{text-align:right;font-variant-numeric:tabular-nums;color:#d4d7ae}
+.journal-table td:last-child>strong{font-size:14px}.journal-table td:last-child>small{display:block;color:#8aa0ac;font-size:10px;line-height:1.3;margin-top:5px}
+.journal-source{display:flex;align-items:center;gap:8px;min-width:0}.journal-source>img{width:28px;height:28px;object-fit:contain;flex:none}.journal-symbol{width:28px;font-size:24px;text-align:center;color:#c5af76;flex:none}
+.journal-source strong{display:block;font-size:12px;font-weight:600;line-height:1.3;color:#d8d9b7}.journal-source small{display:block;font-size:10px;color:#8da582;margin-top:4px;line-height:1.3}
+.journal-table details>summary{cursor:pointer;line-height:1.4;color:#bdcbae;display:list-item}.journal-table details:not(:has(p))>summary{list-style:none;cursor:default}
+.journal-table p{font-size:11px;line-height:1.45;margin:7px 0;color:#92a984}.journal-note{font-size:11px;line-height:1.5;color:#92a484;margin:13px 0 0}
+.compact-journal .effect-summary{padding:0 2px;font-size:12px}.compact-journal .effect-summary strong{font-size:13px}
+#detail:has(.compact-journal){width:min(1100px,calc(100vw - 42px));max-width:1100px}
+.compact-journal ol{font-size:12px;padding:0 25px;line-height:1.65;color:#b7c8a9}
+@media(max-width:1100px){.combat-hero-stats>label{grid-template-columns:18px minmax(0,1fr) 47px 43px;gap:4px;font-size:11px}.combat-hero-stats input{width:47px;font-size:14px}.combat-hero-stats output{font-size:14px}.combat-stats-caption{gap:10px}.combat-stats-caption>span{width:47px}.combat-stats-caption>strong{width:43px}.builder-sidebar .editable-stat{grid-template-columns:20px minmax(0,1fr) 50px 70px;gap:5px}.builder-sidebar .editable-stat>input{width:50px}.builder-sidebar .editable-stat output{font-size:16px}.hero-formula-cards>div{padding:7px}.hero-formula-cards strong{font-size:20px}.hero-effect-list>div{gap:7px}.hero-effect-list strong{max-width:115px}.battle-viewport .swap-button{font-size:11px;padding-inline:5px}}
+@media(max-width:850px){.builder-sidebar .editable-stat{grid-template-columns:19px minmax(0,1fr) 43px 64px;gap:4px;font-size:10px}.builder-sidebar .editable-stat input{width:43px}.builder-sidebar .editable-stat output{font-size:15px}.builder-sidebar .editable-stat output small{font-size:9px;margin-left:2px}.combat-hero-stats>label{grid-template-columns:17px minmax(0,1fr) 42px 38px;gap:3px;font-size:10px}.combat-hero-stats input{width:42px;font-size:13px}.combat-hero-stats output{font-size:13px}.combat-stats-caption{padding-inline:8px;font-size:9px;gap:6px}.combat-stats-caption>span{width:42px}.combat-stats-caption>strong{width:38px}.combatant-scroll>.field{grid-template-columns:69px minmax(0,1fr);gap:5px}.combatant-scroll>.field>span{font-size:10px}.hero-attack-controls>.two{grid-template-columns:1fr}.hero-attack-caption strong{font-size:14px}.hero-attack-caption>img{width:29px;height:29px}.hero-attack-caption small{font-size:10px}.hero-attack-controls{padding:9px}.hero-formula-cards{gap:5px}.hero-formula-cards strong{font-size:17px}.hero-formula-cards small{font-size:10px}.hero-effect-list>div{font-size:11px}.hero-effect-list strong{max-width:100px}.journal-overview{gap:6px}.journal-overview strong{font-size:14px}.journal-table th:first-child{width:33%}.journal-table th:last-child{width:23%}.journal-table td{padding:8px}.journal-source{gap:5px}.journal-source>img,.journal-symbol{width:21px;height:21px}.journal-source strong{font-size:11px}.journal-source small{font-size:9px}.journal-table{font-size:11px}.journal-overview>div{padding:8px}.battle-viewport .screen-toolbar{flex-wrap:wrap;flex-basis:auto;min-height:34px}.battle-viewport .screen-toolbar h1{flex:1}.battle-artifacts{margin-left:auto}.battle-viewport .build-link{font-size:10px}.battle-viewport .build-link input{height:15px;width:15px}.battle-viewport .build-link>span{max-width:none}.battle-viewport .swap-button{margin-left:0}.hero-strike-badge{font-size:11px;padding:4px}.hero-rule-note{font-size:11px}}

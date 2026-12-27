@@ -1,0 +1,1 @@
+/* Compatible data updates are installed here by the Windows application. */

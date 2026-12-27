@@ -1,0 +1,20 @@
+# User data and generated files
+*.exe
+*.zip
+*.pdb
+*.previous
+ReviewProfile/
+WebView/
+.cache/
+node_modules/
+source/*-results.txt
+source/layout-results.json
+user-scenarios/
+
+source/*-results.json
+*.tmp
+*.log
+.env*
+*.pfx
+*.key
+*.pem

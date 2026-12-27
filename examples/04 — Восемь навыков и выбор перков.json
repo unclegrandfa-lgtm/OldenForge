@@ -1,0 +1,132 @@
+{
+  "schema": 1,
+  "name": "Восемь навыков · компактное колесо",
+  "sides": [
+    {
+      "hero": "niev",
+      "unit": "hive-queen-upg",
+      "count": 8,
+      "level": 30,
+      "stats": {
+        "attack": 4,
+        "defence": 0,
+        "spellPower": 2,
+        "intelligence": 1
+      },
+      "skills": {
+        "skill-assault": 3,
+        "skill-diplomacy": 3,
+        "skill-economy": 3,
+        "skill-enlightenment": 3,
+        "skill-first-aid": 3,
+        "skill-formation": 3,
+        "skill-leadership": 3,
+        "skill-faction-demons": 3
+      },
+      "perks": [
+        "Стрельба",
+        "Теневые клинки",
+        "Краснобай",
+        "Искусство переговоров",
+        "Сборщик податей",
+        "Экспериментатор",
+        "Понимание эфемерного",
+        "Учёный маг"
+      ],
+      "talents": [],
+      "subclass": "",
+      "equipment": {},
+      "armyFactions": [],
+      "attackMode": "melee",
+      "lucky": "auto",
+      "luck": 0,
+      "morale": 0,
+      "damageBonus": 0,
+      "reduction": 0,
+      "active": {},
+      "hiveAllies": 0,
+      "specialization": true,
+      "projectGrowth": false,
+      "perkActivation": {},
+      "artifactLevels": {},
+      "laws": {},
+      "supports": [],
+      "combat": {
+        "distance": 0,
+        "pathLength": 0,
+        "energy": 0,
+        "energyLevel": 0,
+        "buffsReceived": 0,
+        "alliedDeaths": 0,
+        "roundsElapsed": 0,
+        "attacksMade": 0,
+        "countersUsed": 0
+      },
+      "action": ""
+    },
+    {
+      "hero": "ister",
+      "unit": "angel",
+      "count": 10,
+      "level": 1,
+      "stats": {
+        "attack": 2,
+        "defence": 3,
+        "spellPower": 1,
+        "intelligence": 1
+      },
+      "skills": {
+        "skill-faction-humans": 1,
+        "skill-logistic": 1
+      },
+      "perks": [],
+      "talents": [],
+      "subclass": "",
+      "equipment": {},
+      "armyFactions": [
+        "undead",
+        "nature",
+        "dungeon",
+        "unfrozen"
+      ],
+      "attackMode": "melee",
+      "lucky": "auto",
+      "luck": 0,
+      "morale": 0,
+      "damageBonus": 0,
+      "reduction": 0,
+      "active": {},
+      "hiveAllies": 0,
+      "specialization": true,
+      "projectGrowth": false,
+      "artifactLevels": {},
+      "laws": {},
+      "perkActivation": {},
+      "supports": [],
+      "combat": {
+        "distance": 0,
+        "pathLength": 0,
+        "energy": 0,
+        "energyLevel": 0,
+        "buffsReceived": 0,
+        "alliedDeaths": 0,
+        "roundsElapsed": 0,
+        "attacksMade": 0,
+        "countersUsed": 0
+      },
+      "action": ""
+    }
+  ],
+  "context": {
+    "legacy": false,
+    "noRetaliation": false
+  },
+  "magic": {
+    "spell": "primal-1-magic-thunderbolt",
+    "level": 1,
+    "power": 10,
+    "bonus": 0,
+    "resistance": 0,
+    "linked": true
+  }
+}

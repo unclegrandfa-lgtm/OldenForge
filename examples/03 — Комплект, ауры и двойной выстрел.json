@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "name": "Живые стрелы против укрытия",
+  "sides": [
+    {
+      "hero": "ister",
+      "unit": "angel",
+      "count": 50,
+      "level": 10,
+      "stats": {
+        "attack": 2,
+        "defence": 3,
+        "spellPower": 1,
+        "intelligence": 1
+      },
+      "skills": {
+        "skill-assault": 1
+      },
+      "equipment": {
+        "right_hand": "living-arrows-elven-blade-artifact",
+        "back": "living-arrows-light-and-shade-cloak-artifact",
+        "item_slot1": "living-arrows-quivering-quiver-artifact",
+        "item_slot2": "living-arrows-ripe-apple-artifact",
+        "left_hand": "living-arrows-shroomwood-bow-artifact"
+      },
+      "artifactLevels": {
+        "living-arrows-elven-blade-artifact": 2,
+        "living-arrows-light-and-shade-cloak-artifact": 2,
+        "living-arrows-quivering-quiver-artifact": 2,
+        "living-arrows-ripe-apple-artifact": 2,
+        "living-arrows-shroomwood-bow-artifact": 2
+      },
+      "perks": [],
+      "talents": [],
+      "armyFactions": [],
+      "active": {},
+      "lucky": "auto",
+      "specialization": true,
+      "attackMode": "ranged",
+      "combat": {
+        "distance": 8,
+        "pathLength": 0,
+        "energy": 0,
+        "energyLevel": 0,
+        "buffsReceived": 0,
+        "alliedDeaths": 0,
+        "roundsElapsed": 0,
+        "attacksMade": 0,
+        "countersUsed": 0
+      },
+      "supports": [],
+      "laws": {},
+      "action": ""
+    },
+    {
+      "hero": "ister",
+      "unit": "esquire",
+      "count": 100,
+      "level": 10,
+      "stats": {
+        "attack": 2,
+        "defence": 3,
+        "spellPower": 1,
+        "intelligence": 1
+      },
+      "skills": {
+        "skill-assault": 1
+      },
+      "equipment": {},
+      "artifactLevels": {},
+      "perks": [],
+      "talents": [],
+      "armyFactions": [],
+      "active": {},
+      "lucky": "auto",
+      "specialization": true,
+      "attackMode": "melee",
+      "combat": {
+        "distance": 0,
+        "pathLength": 0,
+        "energy": 0,
+        "energyLevel": 0,
+        "buffsReceived": 0,
+        "alliedDeaths": 0,
+        "roundsElapsed": 0,
+        "attacksMade": 0,
+        "countersUsed": 0
+      },
+      "supports": [
+        {
+          "unit": "ent-upg",
+          "adjacent": true
+        }
+      ],
+      "laws": {},
+      "action": ""
+    }
+  ],
+  "context": {
+    "legacy": false,
+    "noRetaliation": false
+  },
+  "magic": {
+    "spell": "primal-1-magic-thunderbolt",
+    "level": 1,
+    "power": 10,
+    "bonus": 0,
+    "resistance": 0,
+    "linked": true
+  }
+}

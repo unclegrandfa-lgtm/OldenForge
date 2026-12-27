@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 750">
+ <defs>
+  <linearGradient id="steel" x2="0" y2="1"><stop stop-color="#7997bd"/><stop offset="1" stop-color="#34506e"/></linearGradient>
+  <g id="half">
+   <path fill="#243b58" d="M170 181 105 170 76 225 60 408 28 614Q87 592 170 616Z"/>
+   <path fill="url(#steel)" d="m166 411-71 2-1 75 13 59-6 69-22 25-2 17h59l6-40 8-77 11-43z"/>
+   <path fill="#466486" d="m95 538 24 13 32-17-12 87-41 4z"/>
+   <path fill="url(#steel)" d="M170 155 108 176 85 242 107 316 115 358 83 465 135 498 170 479Z"/>
+   <path fill="#2c4867" d="m170 303-65-43 13 82-6 25 58 20zM170 396l-37-15-16 80 53 24z"/>
+   <path fill="#4a6584" d="M92 181 57 212 36 340l-9 75 18 18 22-24 7-68 29-78Z"/>
+   <path fill="url(#steel)" d="M136 171Q83 148 55 189L31 246l52 13 21-44zM37 319l38 16-9 55-40 9Z"/>
+  </g>
+ </defs>
+ <use href="#half"/><use href="#half" transform="translate(340) scale(-1 1)"/>
+ <path fill="url(#steel)" d="M170 79Q213 87 210 128l-12 38-28 18-28-18-12-38Q127 87 170 79Z"/>
+ <path fill="#182b44" d="m133 117 37 14 37-14-6 18-31 13-31-13z"/>
+ <path fill="#95adca" d="m170 91 4 41-4 44-4-44z"/>
+</svg>

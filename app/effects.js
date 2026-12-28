@@ -10,7 +10,20 @@
  const tagsLabel={melee_attack:'ближний бой',shoot_attack:'выстрел',range_attack:'атака на расстоянии',basic_attack:'обычная атака',counter_attack:'контратака',magic_damage:'магический урон',normal_damage:'физический урон',ability:'способность',all:'весь урон'};
  Object.assign(labels,{manaBonus:'максимум маны',manaBonusPercent:'максимум маны',movementBonus:'очки движения',movementPerBonus:'очки движения',magicAttackPerBonus:'магический урон героя',mixedFactionMorale:'дух за состав армии',doubleShot:'двойной выстрел',duelist:'стрельба без штрафа вблизи',ignoreShootDmgBuff:'выстрел без штрафа дистанции',ignoreShootingBlock:'стрельба рядом с врагом',immuneToMagic:'невосприимчивость к магическому урону',immuneToDebuffs:'невосприимчивость к ослаблениям',neutralLuck:'нейтральная удача',neutralMorale:'нейтральный дух',zeroInitiative:'нулевая инициатива',roundRegeneration:'восстановление HP в начале раунда',stoneForm:'перенос атаки в защиту',ignoreEnemyAttack:'игнорирование атаки противника',deferDamage:'перенос урона на следующий раунд',extraPureDamage:'добавочный чистый урон',damagePerDeltaLevelLower:'урон за разницу рангов с более слабой целью',damagePerDeltaLevel:'урон за разницу рангов с более сильной целью',outDamageIfLevelAbove:'урон по цели нужного ранга',outLevelAboveThreshold:'минимальный ранг цели',damagePerHex:'урон за пройденный гекс',maxInDmg:'максимум входящего урона'});
  const percentKeys=/Perc$|Per$|Modifier$|Pen$|DmgMod$|Percent$|^crit$|ChanceModifier$|magicAttackPerBonus|PerBonus$|movementPerBonus|heroicStrikeDamagePerLevelBonus|vampirismHealMultiplier/;
- function describe(op){if(op.tag){if(op.key==='magicSchool')return 'Уровень школы '+({day:'дня',night:'ночи',space:'арканной магии',primal:'первородной магии'}[op.tag]||op.tag)+' '+signed(op.value);return (op.key.startsWith('in')?'Входящий':'Исходящий')+' '+(tagsLabel[op.tag]||op.tag)+' '+signed(op.value*100)+'%';}const k=key(op.key.replace(/Per(c)?$/,''));return (labels[k]||labels[op.key]||op.key)+' '+(typeof op.value==='boolean'?(op.value?'включено':'выключено'):signed(percentKeys.test(op.key)?op.value*100:op.value)+(percentKeys.test(op.key)?'%':''));}
+ Object.assign(labels,{coefBattleStatsForMaxMana:'маны за единицу атаки и защиты',energyPerCast:'концентрация при атаке',energyPerTakeDamage:'концентрация при получении урона',energyLevelsPerRoundBonus:'заряды за раунд',movementRestoreBonus:'перенос очков движения',sideExpPerBonus:'очки законов',restoreBattleLossesBonusPercent:'возвращение погибших',diplomacySumValuePerBonus:'сила армии при переговорах',diplomacyCostPerBonus:'стоимость присоединения',finalHealingBonusPercent:'лечение',avatarExtraHits:'дополнительные удары по аватару',goldIncome:'золото в день',dustIncome:'пыль в день',astrologyExp:'опыт астрологии',tierFourGrowth:'прирост существ 4-го ранга',heroResPercent:'найденные ресурсы',temporaryTroops:'временные существа'});
+ function describe(op){
+  if(op.tag){
+   const school=({day:'дня',night:'ночи',space:'арканной магии',primal:'первородной магии',neutral:'общей магии'}[op.tag]||op.tag);
+   if(op.key==='magicSchool')return 'Уровень школы '+school+' '+signed(op.value);
+   if(op.key==='spellPowerSchool')return 'Сила магии школы '+school+' '+signed(op.value);
+   if(op.key==='magicCostSchool')return 'Стоимость заклинаний '+school+' '+signed(op.value*100)+'%';
+   if(op.key==='magicCostSid')return 'Походное заклинание · мана '+signed(op.value);
+   return (op.key.startsWith('in')?'Входящий':'Исходящий')+' '+(tagsLabel[op.tag]||op.tag)+' '+signed(op.value*100)+'%';
+  }
+  const k=key(op.key.replace(/Per(c)?$/,''));
+  const percent=percentKeys.test(op.key)||/BonusPercent$|^heroResPercent$|^temporaryTroops$/.test(op.key);
+  return (labels[k]||labels[op.key]||op.key)+' '+(typeof op.value==='boolean'?(op.value?'включено':'выключено'):signed(percent?op.value*100:op.value)+(percent?'%':''));
+ }
  const signed=n=>(n>0?'+':'')+(Math.round(n*10)/10).toLocaleString('ru-RU');
  const factions=(db,s)=>new Set([db.units.find(u=>u.slug===s?.unit)?.faction,...(s?.armyFactions||[]),...(s?.supports||[]).map(x=>db.units.find(u=>u.slug===x.unit)?.faction)].filter(Boolean));
  const infoPowers=new Set(['living','undead','construct','hive-spawn','embodiment','dragon','magic-creature','melee-attack','melee-attack-v2','ranged-attack','ranged-attack-v2','long-reach','flying','blink']);
@@ -75,8 +88,21 @@
     if(level<num(b.activationLevel||1))return {inactive:true};
     const p=upgraded(b,level),enemyReceiver=b.receiverAllegiance==='enemy',target=/^heroStat/.test(b.type)?'hero':'unit';
     const other={enemy:enemyReceiver,receivers:b.receivers||[],biome:b.biomeType,faction:b.fraction};
+    if(b.actionArea==='notAllied'&&!side.combat?.notAllied)return {inactive:true};
+    if(b.perkId==='tactics_1')return {op:statOp('unit','attack',Math.floor(clamp(side.combat?.adjacentEnemies,0,6))*b.factor)};
+    if(b.perkId==='tactics_4')return {op:statOp('unit','defence',Math.min(6,(side.supports||[]).filter(a=>a.unit&&a.adjacent).length)*b.factor)};
+    if(b.perkId==='summoner_2')return {op:statOp('unit','avatarExtraHits',b.factor,other)};
+    if(b.perkId==='trainer_5')return Number(u.tier)===Number(p[1])?{op:statOp('unit','temporaryTroops',num(p[2]))}:{inactive:true};
+    if(b.perkId==='trainer_3')return {op:statOp('hero','tierFourGrowth',num(p[1]))};
+    if(b.perkId==='mastery_6')return {op:statOp('hero','astrologyExp',num(p[0]))};
+    if(b.perkId==='luck_2')return {op:statOp('hero','heroResPercent',num(p[2]))};
+    if(b.perkId&&b.type==='sideRes'&&['gold','dust'].includes(p[0]))return {op:statOp('hero',p[0]+'Income',num(p[1]))};
     if(/^(heroStat|heroStatBattle|heroStatMap|unitStat|unitBoolStat)$/.test(b.type)){
      const k=key(p[0]||'');
+     if(b.perkId&&k==='spellPowerSchoolSet')return {op:statOp('hero','spellPowerSchool',num(p[2]),{...other,tag:p[1]})};
+     if(b.perkId==='resistance_1'&&k==='magicCostSchoolSet')return {op:statOp('hero','magicCostSchool',num(p[3]),{...other,tag:p[1]})};
+     if(b.perkId==='logistic_4'&&k==='magicCostSidSet')return {op:statOp('hero','magicCostSid',num(p[2]),{...other,tag:p[1].replaceAll('_','-')})};
+     if(b.perkId&&['coefBattleStatsForMaxMana','energyPerCast','energyPerTakeDamage','energyLevelsPerRoundBonus','movementRestoreBonus','sideExpPerBonus','restoreBattleLossesBonusPercent','diplomacySumValuePerBonus','diplomacyCostPerBonus','finalHealingBonusPercent','viewRadius','crit'].includes(k))return {op:statOp(target,k,num(p[1]),other)};
      if(k==='modifierSet'&&['inDmgMods','outDmgMods','inDmgModsByCasterTags','outDmgModsByTargetTags'].includes(p[1]))return{op:statOp(target,p[1],num(p[3]),{...other,tag:p[2]})};
      if(k==='outDmgMultipliersSet')return{op:statOp(target,'outDmgMultipliers',num(p[3]),{...other,tag:p[1]})};
      if(k==='magicSchoolSet')return{op:statOp(target,'magicSchool',num(p[3]),{...other,tag:p[1]})};
@@ -102,7 +128,11 @@
    const addBonuses=(id,name,kind,bonuses,description='',level=1)=>{
     const s=add(id,name,kind,[],{description,details:[],pending:[],temporary:[],level});
     for(const b of bonuses||[]){const n=normalize(b,level);if(n.op)s.ops.push(n.op);if(n.pending)s.pending.push(n.raw);if(n.temporary)s.temporary.push(n.temporary);}
-    s.details=s.ops.map(describe);s.status=s.ops.length||s.temporary.length?'applied':s.pending.length?'unsupported':'info';
+    s.details=[...new Set(s.ops.map(describe))];s.status=s.ops.length||s.temporary.length?'applied':s.pending.length?'unsupported':'info';
+    if(bonuses?.[0]?.partner){
+     s.partner=bonuses[0].partner;
+     s.details.unshift('×2 · '+db.skills.find(sk=>sk.slug===s.partner).name);
+    }
     if(s.temporary.length){s.enables=true;s.details.push('Активирует неизученные поднавыки доступных рангов изученных навыков; их эффекты перечислены отдельными строками.');}
     if(s.pending.length)s.details.push('Дополнительное свойство требует отдельной механики: '+description);
     return s;
@@ -121,7 +151,7 @@
      const owners=enabledBy.get(p.name)||[];if(!owners.includes(item.source))owners.push(item.source);enabledBy.set(p.name,owners);
      if(skillSide.perks.includes(p.name))continue;skillSide.perks.push(p.name);
      const rawPerk=[...(skill.rawPerks||[])].sort((a,b)=>a.unlock_level-b.unlock_level||a.display_order-b.display_order)[i];
-     if(rawPerk&&num(side.skills[skill.slug])<rawPerk.unlock_level)for(const b of rawPerk.bonuses||[])extraBonuses.push({...b,source:p.name});
+     if(rawPerk&&num(side.skills[skill.slug])<rawPerk.unlock_level)extraBonuses.push(...old.perkBonuses(rawPerk,side,p.name));
     }}}
    const byName=new Map();for(const b of [...old.skillBonuses(db,skillSide),...extraBonuses]){if(!byName.has(b.source))byName.set(b.source,[]);byName.get(b.source).push(b);}
    for(const [name,bonuses]of byName){const skill=db.skills.find(x=>x.name===name),perk=db.skills.flatMap(x=>x.perks||[]).find(x=>x.name===name),s=addBonuses('skill:'+name,name,skill?.slug.startsWith('skill-faction-')?'faction':'skill',bonuses,skill?.ranks?.[(side.skills?.[skill.slug]||1)-1]?.description||perk?.description||'');if(enabledBy.has(name)){s.enabledBy=enabledBy.get(name);s.details.push('Активировано печатью: '+s.enabledBy.map(id=>list.find(x=>x.id===id)?.name).join(', '));}}
@@ -315,7 +345,7 @@
   function hit(db,a,d,context={}){if(!db.mechanics)return old.hit(db,a,d,context);const all=allSources(db,a,d),r=core(db,a,d,context,all);r.effects=all.map(s=>{if(s.status==='inactive'||!s.ops.length&&!s.enables)return{...s,delta:0};const without=core(db,a,d,context,all,s.id);return{...s,withoutLow:without.low,withoutHigh:without.high,delta:r.avg-without.avg,deltaLow:r.low-without.low,deltaHigh:r.high-without.high};});return r;}
   function unitStats(db,a,d){if(!db.mechanics)return old.unitStats(db,a,d);d=d||{...a,count:0,stats:{attack:0,defence:0,spellPower:0,intelligence:0},skills:{},equipment:{},perks:[],talents:[],laws:{},supports:[],armyFactions:[],specialization:false,active:{},combat:{}};return assembly(db,a,d,allSources(db,a,d),0);}
   function heroStats(db,a,d){return db.mechanics?unitStats(db,a,d).hero:old.heroStats(db,a);}
-  function heroResources(db,side){const h=heroStats(db,side),baseHero=old.heroStats(db,{...side,equipment:{},skills:{},perks:[],talents:[],subclass:'',specialization:false}),baseMovement=side.resources?.movement??side.mapStats?.baseMovement??175,flatMovement=num(h.movementBonus)+((side.talents||[]).includes('swiftfoot')?15:0),movementPercent=num(h.movementPerBonus),manaFlat=num(h.manaBonus),manaPercent=num(h.manaBonusPercent),manualOffset=side.resources?.mana==null?0:Number(side.resources.mana)-baseHero.intelligence*10;return{mana:Math.max(0,(h.intelligence*10+manualOffset+manaFlat)*(1+manaPercent)),movement:Math.max(0,(baseMovement+flatMovement)*(1+movementPercent)),manaFormula:'('+h.intelligence+' × 10 + '+manualOffset+' + '+manaFlat+') × '+(1+manaPercent),movementFormula:'('+baseMovement+' + '+flatMovement+') × '+(1+movementPercent),baseMovement};}
+  function heroResources(db,side){const h=heroStats(db,side),baseHero=old.heroStats(db,{...side,equipment:{},skills:{},perks:[],talents:[],subclass:'',specialization:false}),baseMovement=side.resources?.movement??side.mapStats?.baseMovement??175,flatMovement=num(h.movementBonus)+((side.talents||[]).includes('swiftfoot')?15:0),movementPercent=num(h.movementPerBonus),manaFlat=num(h.manaBonus)+(h.attack+h.defence)*num(h.coefBattleStatsForMaxMana),manaPercent=num(h.manaBonusPercent),manualOffset=side.resources?.mana==null?0:Number(side.resources.mana)-baseHero.intelligence*10;return{mana:Math.max(0,(h.intelligence*10+manualOffset+manaFlat)*(1+manaPercent)),movement:Math.max(0,(baseMovement+flatMovement)*(1+movementPercent)),manaFormula:'('+h.intelligence+' × 10 + '+manualOffset+' + '+manaFlat+') × '+(1+manaPercent),movementFormula:'('+baseMovement+' + '+flatMovement+') × '+(1+movementPercent),baseMovement};}
   function exchange(db,a,d,context={}){if(!db.mechanics)return old.exchange(db,a,d,context);const first=hit(db,a,d,context),tags=first.components.flatMap(x=>x.tags),ranged=tags.includes('shoot_attack'),reach=tags.includes('range_attack');
    const noRetaliation=!first.a.count||!!context.noRetaliation||first.activeAbility&&!first.action?.dealers?.some(x=>x.trigger_counter)||first.a.powers.includes('swift-strike')||ranged&&!first.d.powers.includes('countershot')||reach||a.lucky==='yes'&&(a.perks||[]).includes('Безупречный удар')||num(d.combat?.countersUsed)>=first.d.numCounters;
    function afterDamage(side,received){
@@ -345,16 +375,34 @@
    const target=opts.target||opts.side,all=allSources(db,opts.side,target),a=assembly(db,opts.side,target,all,0),d=assembly(db,target,opts.side,all,1),data=db.spells.find(x=>x.slug===slug);
    const specialist=opts.side.specialization!==false&&db.heroes.find(h=>h.slug===opts.side.hero);
    const personal=specialist&&!['sullie','changeling-urgo'].includes(specialist.slug)&&specialist.spells.some(x=>x.slug===slug.replace(/-special$/,''))?specialtyTerms(specialist,opts.side.level):[];
-   const extraPower=personal.find(t=>t.param==='spellPowerSidSet')?.value||0;
-   const discount=personal.find(t=>t.param==='magicCostSidSet')?.value||0;
+   const personalPower=personal.find(t=>t.param==='spellPowerSidSet')?.value||0;
+   const schoolPower=num(a.hero.spellPowerSchool?.[data.school]);
+   const extraPower=personalPower+schoolPower;
+   const personalDiscount=personal.find(t=>t.param==='magicCostSidSet')?.value||0;
+   const discount=personalDiscount+num(a.hero.magicCostSid?.[slug]);
    const shift=num(a.hero.magicSchool?.[data?.school]),effectiveLevel=clamp(level+shift,1,4),base=old.spell(db,slug,effectiveLevel,num(power)+extraPower,{...opts,side:undefined,target:undefined,bonus:0,resistance:0});
    const r={...base,level:effectiveLevel,extraPower,discount,schoolBonus:specialist&&E.specialistSchool(specialist)===data.school?specialtyTerms(specialist,opts.side.level)[0].value:0,logs:[],effects:all.filter(s=>['artifact','set','law','skill','faction','hero'].includes(s.kind))};
    let bonus=clamp(opts.bonus,-100,1000)/100+num(a.hero.magicAttackPerBonus);if(opts.side.talents?.includes('conjurer'))bonus+=.1;
    let factor=1+bonus;factor*=Math.max(0,1+num(a.hero.outDmgMultipliers?.magic_damage));const resist=clamp(opts.resistance,0,100)/100;factor*=1-resist;factor*=Math.max(0,1+num(d.inDmgMods.magic_damage));
    r.immune=d.powers.includes('absolute-resistance')||d.immuneToMagic||num(db.mechanics.units[d.unit.slug]?.traits.spell_immunity_tier)>=data.tier;r.bonus=bonus;r.resistance=1-(1-resist)*Math.max(0,1+num(d.inDmgMods.magic_damage));
    if(r.isDamage&&r.base!=null){r.result=old.round(Math.max(0,r.base*(r.pure?1:r.immune?0:factor)));r.killed=old.losses(d.totalHp,d.hp,d.count,r.result).killed;}
-   r.mana=opts.side.subclass==='ascendant'?0:Math.max(0,num(base.mana)+num(a.hero.manaCostBonus)+discount);
-   if(extraPower||discount)r.logs.push(specialist.specName+' · '+(extraPower?'+'+extraPower+' к силе магии':discount+' маны'));
+   const surcharge=num(a.hero.magicCostSchool?.[data.school]);
+   r.mana=opts.side.subclass==='ascendant'?0:Math.max(0,(num(base.mana)+num(a.hero.manaCostBonus)+discount)*(1+surcharge));
+   if(personalPower||personalDiscount)r.logs.push(specialist.specName+' · '+(personalPower?'+'+personalPower+' к силе магии':personalDiscount+' маны'));
+   if(schoolPower)r.logs.push('Синергия магов · +'+schoolPower+' к силе магии');
+   if(surcharge)r.logs.push('Закупорка · '+signed(100*surcharge)+'% маны');
+   if(discount!==personalDiscount)r.logs.push('Путеводная магия · '+(discount-personalDiscount)+' маны');
+   if(data.category==='heal'&&r.base!=null&&a.hero.finalHealingBonusPercent){
+    r.result=old.round(r.base*(1+a.hero.finalHealingBonusPercent));
+    r.logs.push('Лечение · '+signed(100*a.hero.finalHealingBonusPercent)+'%');
+   }
+   const duration=r.values.find(t=>t.key==='duration');
+   const extension=num(data.category==='buff'?a.hero.outComingBuffDuration:data.category==='debuff'?a.hero.outComingDebuffDuration:0);
+   if(duration?.value!=null&&extension){
+    duration.value+=extension;
+    if(r.effectType==='duration')r.result=duration.value;
+    r.logs.push('Длительность · '+signed(extension)+' раунда');
+   }
    r.logs.push('Уровень с бонусами '+level+' → '+effectiveLevel,'Расход маны '+r.mana);
    if(r.isDamage)r.logs.push('База '+r.base+(r.pure?' · чистый урон':' · усиление '+signed(bonus*100)+'% · сопротивление '+(r.resistance*100).toFixed(1)+'%')+' · итог '+r.result+'.');
    for(const source of all)if(source.ops.some(op=>op.target==='hero'&&['spellPower','spellPowerPer','magicAttackPerBonus','magicSchool','manaCostBonus','outDmgMultipliers'].includes(op.key)||op.target==='unit'&&(op.key==='inDmgMods'&&op.tag==='magic_damage'||op.key==='immuneToMagic')))r.logs.push(source.name+': '+source.details.join('; '));

@@ -64,12 +64,52 @@
     }
     return {values,specialty,steps,available:!!table};
   }
+  // Build 27416097. Use the perk ID, not the action ID (some IDs differ).
+  const doubleSkill=new Map(Object.entries({
+    assault_3:'luck',assault_4:'magic-night',battlemage_4:'sorcery',battlemage_5:'resistance',
+    diplomacy_1:'formation',diplomacy_4:'economy',economy_1:'logistic',economy_4:'enlightenment',
+    enlightenment_2:'leadership',enlightenment_5:'tactics',first_aid_1:'trainer',
+    formation_6:'trainer',formation_4:'battlemage',leadership_1:'formation',leadership_4:'magic-day',
+    logistic_4:'scouting',logistic_3:'magic-space',luck_1:'magic-primal',luck_2:'economy',
+    magic_day_5:'logistic',magic_night_2:'resistance',magic_primal_5:'battlemage',magic_space_2:'summoner',
+    mastery_1:'sorcery',mastery_6:'scouting',protection_3:'trainer',protection_4:'diplomacy',
+    resistance_4:'first-aid',scouting_1:'luck',sorcery_3:'assault',sorcery_1:'mastery',
+    summoner_1:'leadership',summoner_2:'protection',summoner_3:'enlightenment',
+    tactics_1:'assault',tactics_4:'protection',trainer_3:'diplomacy',trainer_5:'tactics'
+  }));
+  function perkPartner(id,side){
+    const slug='skill-'+doubleSkill.get(id);
+    return doubleSkill.has(id)&&side.skills?.[slug]>0?slug:null;
+  }
+  function perkBonuses(perk,side,source){
+    const id=perk.subskill_id,partner=perkPartner(id,side),bonuses=[];
+    for(const b of perk.bonuses||[]){
+      if(b.type==='heroActionBonusAddition'&&(doubleSkill.has(id)||id==='resistance_1'||/^magic_(day|night|primal|space)_1$/.test(id)))continue;
+      const p=[...b.parameters],factor=partner?2:1;
+      if(p[0]==='spellPowerSchoolSet'){
+        const others=['day','night','space','primal'].filter(s=>s!==p[1]&&side.skills?.['skill-magic-'+s]>0);
+        p[2]=String(Number(p[2])+3*others.length);
+      }else if(id==='resistance_1'&&p[0]==='magicCostSchoolSet'){
+        if(side.skills?.['skill-magic-'+p[1]]>0)p[3]=String(Number(p[3])*2);
+      }else if(partner&&b.type!=='battleSubskillBonus'){
+        // Never scale a tier, a spell ID or the percentage column of a flat mana discount.
+        const ix=b.type==='astrologyExp'?0:p[0]==='magicCostSidSet'?2:p.length-1;
+        p[ix]=String(Number(p[ix])*factor);
+      }
+      bonuses.push({...b,source,perkId:id,partner,factor,parameters:p});
+    }
+    return bonuses;
+  }
   function skillBonuses(db,side){
     const result=[];
     for(const skill of db.skills){const rank=side.skills?.[skill.slug]||0;if(!rank)continue;
       const level=skill.rawLevels?.find(x=>x.level===rank);
       for(const b of level?.bonuses||[])result.push({...b,source:skill.name});
-      for(const name of side.perks||[]){const index=skill.perks?.findIndex(x=>x.name===name)??-1;if(index<0)continue;const perk=[...(skill.rawPerks||[])].sort((a,b)=>a.unlock_level-b.unlock_level||a.display_order-b.display_order)[index];if(rank<(perk?.unlock_level||2))continue;for(const b of perk?.bonuses||[])result.push({...b,source:name});}
+      for(const name of new Set(side.perks||[])){
+        const index=skill.perks?.findIndex(x=>x.name===name)??-1;if(index<0)continue;
+        const perk=[...(skill.rawPerks||[])].sort((a,b)=>a.unlock_level-b.unlock_level||a.display_order-b.display_order)[index];
+        if(perk&&rank>=perk.unlock_level)result.push(...perkBonuses(perk,side,name));
+      }
     }
     return result;
   }
@@ -341,5 +381,5 @@
     if(Array.isArray(data.calculatorSides)&&data.calculatorSides.length===2)result.calculatorSides=validate(db,{schema:1,sides:data.calculatorSides}).sides;else delete result.calculatorSides;
     return result;
   }
-  return {clamp,round,multiplier,losses,heroStats,unitStats,hit,exchange,spell,spellMana,evaluateFormula,primaryGrowth,simulateGrowth,chances,validate,abilityMode,mode,skillBonuses};
+  return {clamp,round,multiplier,losses,heroStats,unitStats,hit,exchange,spell,spellMana,evaluateFormula,primaryGrowth,simulateGrowth,chances,validate,abilityMode,mode,skillBonuses,perkBonuses,perkPartner};
 });

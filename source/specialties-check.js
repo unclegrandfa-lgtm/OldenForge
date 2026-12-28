@@ -47,6 +47,18 @@ try{
   const label=q('.compact-unit-pick strong');assert('Hyphenated unit fits',box(label).right<box(q('.unit-stat-column')).left&&label.scrollWidth<=label.clientWidth+1,label.textContent);
   for(const col of all('.combatant-scroll'))assert('No horizontal overflow in battle',col.scrollWidth<=col.clientWidth+1,[col.clientWidth,col.scrollWidth,...[...col.querySelectorAll('*')].filter(n=>box(n).right>box(col).left+col.clientWidth+2).slice(0,5).map(n=>n.className||n.tagName)]);
   assert('Battle titles',all('.combatant>.panel-heading,.results>.panel-heading').every(el=>+getComputedStyle(el).fontWeight>=700));
+  chooseHero('kelarr-son-of-navarr');
+  const aligned=selector=>{
+   const rows=all('.combatant-scroll '+selector);
+   assert('Matching positions '+selector,rows.length===2&&Math.abs(box(rows[0]).top-box(rows[1]).top)<1.1,rows.map(el=>box(el).top));
+  };
+  const checkCommon=()=>['.combat-hero-stats','.combat-unit','.unit-stat-column','.compact-unit-pick img','input[data-field="count"]','input[data-field="level"]','.battle-options>summary'].forEach(aligned);
+  checkCommon();aligned('[data-field="action"]');
+  assert('Stance follows shared fields',box(q('.stance-controls')).top>=box(q('.combat-main-fields')).bottom-1);
+  click('.combatant[data-team="0"] [data-choice-field="combat.actor"][data-choice-value="hero"]');
+  checkCommon();
+  assert('Hero mode retains a visible creature',box(q('.combat-unit')).height>0&&box(q('.hero-attack-controls')).top>box(q('.combat-unit')).bottom);
+  click('.combatant[data-team="0"] [data-choice-field="combat.actor"][data-choice-value="unit"]');
  }else if(innerWidth>=1000){tab('build');hover(q('.hero-select'));}
  document.activeElement?.blur();q('#toast').classList.remove('show');
 }catch(e){errors.push(e.stack);}await wait(180);const out=document.createElement('pre');out.id='interaction-results';out.hidden=true;out.textContent=JSON.stringify({checks,timings,errors,width:innerWidth,height:innerHeight,font:getComputedStyle(document.body).fontFamily});document.body.appendChild(out);})();

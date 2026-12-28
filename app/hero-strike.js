@@ -27,7 +27,7 @@
   E.exchange=function(db,a,d,context={}){[a,d]=E.battleLoadouts([a,d],context);return creatureExchange(db,a,d,context);};
   E.heroStrike=function(db,attacker,defender,context={}){
    [attacker,defender]=E.battleLoadouts([attacker,defender],context);const potential=context.potential===true;
-   const a=E.unitStats(db,attacker,defender),d=E.unitStats(db,defender,attacker),hero=db.heroes.find(h=>h.slug===attacker.hero),perks=activePerks(db,attacker),defPerks=activePerks(db,defender),level=Math.floor(clamp(attacker.level||1,1,50));
+   const a=E.unitStats(db,attacker,defender),d=E.unitStats(db,defender,attacker),hero=db.heroes.find(h=>h.slug===attacker.hero),perks=activePerks(db,attacker),level=Math.floor(clamp(attacker.level||1,1,50));
    const effects=[],notes=[],baseTerms=[];const add=(id,name,kind,details,metric='',status='applied',image)=>effects.push({id,side:0,name,kind,details:Array.isArray(details)?details:[details],metric,status,image,delta:0});
    const base=(id,name,kind,value,detail,image)=>{if(!value)return;baseTerms.push({name,value});add(id,name,kind,detail||('+'+Number(value.toFixed(1)).toLocaleString('ru-RU')+' к базе'),'+'+value+' к базе','applied',image);};
    base('hero:base','Базовый удар героя','hero',RULES.base,'База до навыков, талантов и предметов.',hero.image);
@@ -46,9 +46,8 @@
    if(perks.has('battle_artistry_4'))add('hero:mighty','Мощный удар','skill','Рост за уровень повышен с 20% до 30%.','+10 п.п. к росту');
    if(perks.has('faction_nature_new_5'))add('hero:burst','Прилив сил','faction','Зарядов потрачено до удара: '+spent+'. +5 п.п. к росту за заряд.',spent?'+'+(5*spent)+' п.п. к росту':'Нет потраченных зарядов',spent?'applied':'inactive');
    let reductionFactor=Math.max(0,1+n(d.inDmgMods?.hero_strike_damage));
-   if(defPerks.has('resistance_4')&&defender.skills?.['skill-first-aid']>0)reductionFactor=Math.max(0,reductionFactor-.2);
    if(reductionFactor!==1){const row={id:'hero:protection',side:1,name:'Защитное волшебство / защита от удара героя',kind:'skill',details:['Входящий урон удара героя ×'+reductionFactor.toFixed(3)],metric:'×'+reductionFactor.toFixed(3),status:'applied',delta:0};effects.push(row);}
-   const lucky=attacker.combat?.heroLucky||'normal',luckFactor=lucky==='lucky'?1.5:lucky==='unlucky'?.5:1;
+   const lucky=attacker.combat?.heroLucky||'normal',luckFactor=lucky==='lucky'?1.5+n(a.hero.crit):lucky==='unlucky'?.5:1;
    if(luckFactor!==1)add('hero:luck','Режим удара','context','Удача задана вручную, случайный бросок не гарантируется.','×'+luckFactor);
    if((attacker.talents||[]).includes('fortune-s-chosen')){add('hero:fortune','Избранник фортуны','talent','Изменяет шанс удачного удара или сброса восстановления. Не делает каждый удар удачным.','Шанс ×2','info');notes.push('Вероятность случайных срабатываний героя не подменяется шансом удачи выбранного существа. Выберите удачный удар вручную для проверки такого исхода.');}
    if(attacker.subclass==='heaven-s-fury'){add('hero:aoe','Гнев небес','subclass','Тот же урон каждой цели в радиусе одного гекса. Здесь выбран один отряд.','Область 1 гекс','info');notes.push('Потери соседних отрядов не суммируются: их состав и расположение не заданы.');}

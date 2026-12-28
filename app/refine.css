@@ -247,3 +247,13 @@ body.layout-v14 .app-header{width:100%;padding-inline:var(--main-pad);background
  .layout-v14 #main .combatant-scroll .hero-attack-controls>.two{grid-template-columns:1fr}
  .layout-v14 #main .combatant-scroll .hero-attack-controls>.two .choice-buttons{flex-direction:column}
 }
+
+.layout-v14 #main .combatant-scroll>.combat-unit{align-items:center}
+.layout-v14 #main .combatant-scroll .compact-unit-pick{justify-content:flex-start}
+.layout-v14 #main .combatant-scroll .compact-unit-pick small{margin-top:auto}
+.layout-v14 #main .combat-mode .combat-main-fields{padding:14px}
+.layout-v14 #main .combat-mode .hero-attack-controls{border-bottom:0;padding-top:0}
+.layout-v14 #main .battle-options+.stance-controls{padding-top:12px}
+.layout-v14 #main .stance-controls{border-top:1px solid #334461;border-bottom:0}
+.layout-v14 #main .strike-mode .choice-buttons{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.layout-v14 #main .strike-mode .choice-buttons button{padding:4px 2px;white-space:normal;min-height:38px}

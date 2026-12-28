@@ -1,18 +1,30 @@
 # OldenForge 1.12.6
 
-Портативный калькулятор для Heroes of Might and Magic: Olden Era: билд героя, артефакты, атаки существ и героя, книга заклинаний.
+**[Скачать OldenForge для Windows x64](https://github.com/unclegrandfa-lgtm/OldenForge/releases/download/v1.12.6/OldenForge-1.12.6-Windows-x64.zip)** · [Все версии](https://github.com/unclegrandfa-lgtm/OldenForge/releases) · [Проверка безопасности](SECURITY.md)
 
-**Игрокам:** распакуйте весь архив и запустите **OldenForge.exe**. Папка `app` и DLL должны оставаться рядом с EXE. Windows 10/11 x64, .NET Framework 4.7.2+, WebView2 Runtime. Расчёты и изображения работают без интернета.
+Портативная мастерская героя для Heroes of Might and Magic: Olden Era. Соберите билд, подберите артефакты и сравните урон от атак и заклинаний.
 
-**Разработчикам:** оригинальный код — **MIT**. Исходники интерфейса и расчётов находятся в `app`, Windows-оболочки и тестов — в `source`. Сборка: `./build.ps1`; тесты: `./test.ps1` (нужен Node.js). См. [CONTRIBUTING.md](CONTRIBUTING.md), [LICENSE](LICENSE) и [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
-
-Подробная инструкция: [НАЧАТЬ ЗДЕСЬ.md](НАЧАТЬ%20ЗДЕСЬ.md). Изменения: [CHANGELOG.md](CHANGELOG.md). Правила удара героя: [source/HERO-STRIKE.md](source/HERO-STRIKE.md).
-
-База игры **0.82.24 / 27416097**. Фанатский инструмент; не связан с правообладателями игры. Сложные неподдержанные эффекты отмечены в расчёте.
+Распакуйте архив целиком в новую папку и запустите **OldenForge.exe**. Оставьте папку `app` и библиотеки рядом с программой. Нужны Windows 10 или 11 x64, .NET Framework 4.7.2 или новее и WebView2 Runtime. Расчёты и изображения работают без интернета.
 
 ## Как проверить загрузку
 
-Архив для Windows называется **OldenForge-1.12.6-Windows-x64.zip**. Если доступен выпуск на GitHub, выберите его в разделе Releases. GitHub Source code содержит исходники и требует сборки для запуска EXE. Контрольные суммы, сведения о работе с файлами и ограничения проверки описаны в [SECURITY.md](SECURITY.md). [Отчёт тестирования](source/RELEASE-VALIDATION.md).
+Скачайте [контрольные суммы](https://github.com/unclegrandfa-lgtm/OldenForge/releases/download/v1.12.6/OldenForge-1.12.6-SHA256SUMS.txt). Откройте PowerShell в папке с архивом и выполните команду
+
+```powershell
+Get-FileHash -Algorithm SHA256 -LiteralPath .\OldenForge-1.12.6-Windows-x64.zip
+```
+
+Сравните результат со строкой для Windows в файле контрольных сумм. Если значения отличаются, не запускайте программу. У EXE нет цифровой подписи издателя. Проверьте скачанный архив антивирусом перед запуском.
+
+[Исходники версии 1.12.6](https://github.com/unclegrandfa-lgtm/OldenForge/tree/v1.12.6) · [Отчёт о тестах](source/RELEASE-VALIDATION.md) · [Какие данные хранит приложение](SECURITY.md)
+
+## Сборка и документация
+
+Оригинальный код OldenForge распространяется по лицензии MIT. Интерфейс и расчёты находятся в `app`, оболочка Windows и тесты в `source`. Для сборки запустите `./build.ps1`, для тестов — `./test.ps1` с установленным Node.js. Условия использования сторонних материалов перечислены в [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+[Инструкция для игроков](НАЧАТЬ%20ЗДЕСЬ.md) · [Изменения](CHANGELOG.md) · [Правила удара героя](source/HERO-STRIKE.md) · [Участие в проекте](CONTRIBUTING.md) · [Лицензия](LICENSE)
+
+База игры **0.82.24 / 27416097**. OldenForge — независимый фанатский проект. Если расчёт учитывает эффект лишь частично, в интерфейсе есть пояснение.
 
 ## 1.12.6
 

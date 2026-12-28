@@ -6,6 +6,18 @@
 
 Распакуйте архив целиком в новую папку и запустите **OldenForge.exe**. Оставьте папку `app` и библиотеки рядом с программой. Нужны Windows 10 или 11 x64, .NET Framework 4.7.2 или новее и WebView2 Runtime. Расчёты и изображения работают без интернета.
 
+## Скриншоты
+
+Нажмите на снимок, чтобы рассмотреть его в полном размере.
+
+| Билд героя | Удар героя |
+| :---: | :---: |
+| [![Колесо Язвы с восемью навыками, перками и фракционными законами](docs/screenshots/01-build.png)](docs/screenshots/01-build.png?raw=1) | [![Удар по мечникам с отдельным подсчётом потерь от Экскалибура и Казни](docs/screenshots/05-strike.png)](docs/screenshots/05-strike.png?raw=1) |
+| **Выбор навыков** | **Артефакты и комплекты** |
+| [![Карточки навыков с описаниями и весами для класса героя](docs/screenshots/02-skills.png)](docs/screenshots/02-skills.png?raw=1) | [![Экипировка Язвы и бонусы Доспехов божественности второго уровня](docs/screenshots/03-artifacts.png)](docs/screenshots/03-artifacts.png?raw=1) |
+| **Атака и контратака** | **Книга заклинаний** |
+| [![Прогноз потерь в бою чёрных драконов с архангелами](docs/screenshots/04-battle.png)](docs/screenshots/04-battle.png?raw=1) | [![Сравнение урона и расхода маны на четырёх уровнях Огненного шара](docs/screenshots/06-magic.png)](docs/screenshots/06-magic.png?raw=1) |
+
 ## Как проверить загрузку
 
 Скачайте [контрольные суммы](https://github.com/unclegrandfa-lgtm/OldenForge/releases/download/v1.12.6/OldenForge-1.12.6-SHA256SUMS.txt). Откройте PowerShell в папке с архивом и выполните команду

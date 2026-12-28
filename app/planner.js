@@ -73,7 +73,7 @@
    const hero=db.heroes.find(h=>h.slug===side.hero),growth=E.simulateGrowth(db,hero,next,side.growthSeed),step=growth.steps.find(s=>s.level===next);const statsOnly=!maximum&&Object.values(side.skills||{}).filter(n=>n===3).length===8;
    const keys=['attack','defence','spellPower','intelligence'],statOptions=[];
    if(statsOnly)while(statOptions.length<3)statOptions.push(keys.splice(Math.floor(random()*keys.length),1)[0]);
-   return {nextLevel:Math.min(50,next),maximum,offers,stat:step?.key||null,statsOnly,statOptions,eligibleTotal,approximate:true};
+   return {nextLevel:Math.min(50,next),maximum,offers,stat:step?.key||null,extraStat:side.specialization!==false?step?.extra:null,statsOnly,statOptions,eligibleTotal,approximate:true};
   };
   E.acceptLevelOffer=function(db,side,id){const proposal=E.levelOffers(db,side),offer=proposal.offers.find(x=>x.slug===id);if(!offer||offer.from)return false;
    return E.learnBuildSkill(db,side,id);

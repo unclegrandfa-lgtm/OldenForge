@@ -14543,7 +14543,7 @@
       "specName": "Тяга к знаниям",
       "specKind": "experience",
       "specIcon": "/game/specializations/demon_hero_3_specialization.webp",
-      "specSummary": "Повышает получаемый опыт",
+      "specSummary": "Дополнительные характеристики и опыт",
       "specGlyph": null,
       "image": "/game/heroes/nor.webp",
       "attack": 4,
@@ -14604,7 +14604,7 @@
         ],
         "maxLevel": 50
       },
-      "specDescription": "За каждые 2 уровня герой получает на 5% больше опыта."
+      "specDescription": "Каждые 2 уровня герой получает +1 очко характеристик и +5% к получаемому опыту."
     },
     {
       "slug": "zoran-the-self-founded",
@@ -15469,7 +15469,7 @@
       "specName": "Тяга к знаниям",
       "specKind": "experience",
       "specIcon": "/game/specializations/dungeon_hero_10_specialization.webp",
-      "specSummary": "Повышает получаемый опыт",
+      "specSummary": "Дополнительные характеристики и опыт",
       "specGlyph": null,
       "image": "/game/heroes/kelarr-son-of-navarr.webp",
       "attack": 0,
@@ -15536,7 +15536,7 @@
         ],
         "maxLevel": 50
       },
-      "specDescription": "За каждые 2 уровня герой получает на 5% больше опыта."
+      "specDescription": "Каждые 2 уровня герой получает +1 очко характеристик и +5% к получаемому опыту."
     },
     {
       "slug": "zakron-the-great",
@@ -17524,7 +17524,7 @@
       "specName": "Тяга к знаниям",
       "specKind": "experience",
       "specIcon": "/game/specializations/human_hero_11_specialization.webp",
-      "specSummary": "Повышает получаемый опыт",
+      "specSummary": "Дополнительные характеристики и опыт",
       "specGlyph": null,
       "image": "/game/heroes/pip.webp",
       "attack": 1,
@@ -17591,7 +17591,7 @@
         ],
         "maxLevel": 50
       },
-      "specDescription": "За каждые 2 уровня герой получает на 5% больше опыта."
+      "specDescription": "Каждые 2 уровня герой получает +1 очко характеристик и +5% к получаемому опыту."
     },
     {
       "slug": "zenith",
@@ -20841,7 +20841,7 @@
       "specName": "Тяга к знаниям",
       "specKind": "experience",
       "specIcon": "/game/specializations/nature_hero_9_specialization.webp",
-      "specSummary": "Повышает получаемый опыт",
+      "specSummary": "Дополнительные характеристики и опыт",
       "specGlyph": null,
       "image": "/game/heroes/aunt-daliar.webp",
       "attack": 2,
@@ -20902,7 +20902,7 @@
         ],
         "maxLevel": 50
       },
-      "specDescription": "За каждые 2 уровня герой получает на 5% больше опыта."
+      "specDescription": "Каждые 2 уровня герой получает +1 очко характеристик и +5% к получаемому опыту."
     },
     {
       "slug": "bulwark",

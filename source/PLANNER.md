@@ -6,6 +6,8 @@ Engine.promotion combines the skill or stat sampler with [0.82.24 talent rules](
 
 ## Progression
 
+Wish to Learn grants one extra attribute point at every even level. The allocation uses the existing class table with a separate seeded sequence. Only the total points are certain. Ordinary rolls and saved choices remain unchanged. The editable base excludes the specialty. The effects layer adds it once at the active level, before percentage modifiers. See [specialists](SPECIALISTS.md).
+
 The minimum level is max(1, 1 + sum of ranks + levels spent on talents and bonus stats − starting skill count). Purchased ranks consume unused levels before granting another level. Editing a manually assigned level of 28 or 50 allows all eight skills to reach Expert without further advancement. Replacing a perk is free. Ranks II and III require a confirmed perk. Canceling leaves the state untouched.
 
 The growth seed determines the ordinary stat gain. Once all eight skills reach Expert, the planner offers three different additional stats. Their order is simulated, with uniform sampling without replacement. Picking one grants a bonus point in addition to the ordinary growth roll. Simulated growth replays these bonuses from saved history. Level 50 stops further advancement.

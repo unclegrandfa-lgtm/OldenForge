@@ -1,4 +1,4 @@
-# Spell calculations in 1.11
+# Spell calculations in 1.12.5
 
 Rules profile: Olden Era 0.82.24, Steam build 27416097. `app/spell-combat.js` extends the existing spell engine; intermediate values retain their precision. Only presentation is limited to one decimal. The game's final damage rounding remains unchanged.
 
@@ -8,7 +8,9 @@ The pinned Game Atlas snapshot supplies per-level mana_costs. Eighteen spells ha
 
 ## Spellbook
 
-The 83 base records use level descriptions from the Russian OldenEra.gg spell pages (https://www.oldenera.gg/ru/spells/{slug}) cached as a snapshot in app/spell-texts.js. The 22 special variants keep their own descriptions and formulas and are accessed via a checkbox. The effective level after equipment drives the text and calculation. A manual spell power override only affects spell previews. Hero level changes the linked hero or the detached copy.
+The 83 base records use level descriptions from the Russian OldenEra.gg spell pages (https://www.oldenera.gg/ru/spells/{slug}) cached as a snapshot in app/spell-texts.js. The 22 special variants retain their own descriptions and formulas. The book selects a hero's own masterful variant automatically. A checkbox remains available for other previews. The effective level after equipment and specialization drives the text and calculation. A manual spell power override only affects spell previews. Hero level changes the linked hero or the detached copy.
+
+An enemy school specialist prevents casting before any damage, pure damage, effect, periodic tick or execution is resolved. No mana is spent. The blocked school remains accessible for reference. See [specialists](SPECIALISTS.md).
 
 ## Guillotine
 

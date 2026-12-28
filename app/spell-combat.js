@@ -5,7 +5,8 @@
  function install(E){const original=E.spell,validate=E.validate;
   E.spell=function(db,slug,level,power,opts={}){
    const data=db.spells.find(s=>s.slug===slug),decimate=/^space-11-magic-decimate(?:-special)?$/.test(slug),periodic=slug==='night-14-magic-nairas-kiss';
-   if(!decimate&&!periodic)return original(db,slug,level,power,opts);
+   // Reject before calculating a repeated hit or applying the execution threshold.
+   if((!decimate&&!periodic)||E.schoolBlocker?.(db,opts.target,data?.school))return original(db,slug,level,power,opts);
    const uses=Math.floor(limit(opts.uses||1,1,100)),target=opts.target?E.unitStats(db,opts.target,opts.side||opts.target):null;
    if(!target){const r=original(db,slug,level,power,opts);return {...r,result:null,logs:['Выберите цель в боевом калькуляторе: урон зависит от её здоровья.'],repeated:decimate};}
    const masterful=slug.endsWith('-special'),repeatFactor=decimate?1+(uses-1)*(masterful?2:1):uses;

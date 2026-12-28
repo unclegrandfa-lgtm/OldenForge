@@ -38,8 +38,17 @@
    });
   }
   E.specialtyTerms=specialtyTerms;
+  const schools=new Map([
+   ['khariseth','primal'],['wal-kha','primal'],
+   ['sunny-rauktol','day'],['lia-the-untethered-one','day'],
+   ['shadespinner-oona','night'],['lodos','night'],
+   ['gleard-the-grey','space'],['mag','space']
+  ]);
+  E.specialistSchool=h=>schools.get(h?.slug);
+  E.schoolBlocker=(db,target,school)=>target&&target.specialization!==false?
+   db.heroes.find(h=>h.slug===target.hero&&schools.has(h.slug)&&schools.get(h.slug)===school):undefined;
   function specialtyOps(h,level){
-   const ops=[],school={'Первородная материя':'primal','Сиятельное знание':'day','Хитросплетение теней':'night','Арканное превосходство':'space'}[h.specName];
+   const ops=[],school=E.specialistSchool(h);
    for(const {subject,param,value,receivers} of specialtyTerms(h,level)){
     if(!value)continue;
     const enemy=subject==='enemyCreatures',opts={enemy,receivers};
@@ -122,6 +131,11 @@
     const h=db.heroes.find(x=>x.slug===side.hero);
     if(h){
      const ops=specialtyOps(h,side.level).filter(op=>eligible(op,op.enemy?enemy:u,side));
+     // Keep the specialization outside editable base stats, including in battle previews.
+     if(h.specKind==='experience'){
+      const growth=E.simulateGrowth(db,h,side.level,side.growthSeed);
+      for(const [key,value] of Object.entries(growth.specialty))if(value)ops.push(statOp('hero',key,value));
+     }
      if(ops.length)add('specialization',h.specName||h.name,'hero',ops,{description:h.specDescription||h.specSummary,details:ops.map(describe)});
     }
    }
@@ -322,6 +336,11 @@
    return{...first,parry,firstActualLow:min('firstDamage'),firstActualHigh:max('firstDamage'),sequenceLow:min('attack'),sequenceHigh:max('attack'),sequenceRetaliationLow:min('counter'),sequenceRetaliationHigh:max('counter'),retaliationLow:parry?min('counter'):Math.min(r1.low,r2.low),retaliationHigh:parry?max('counter'):Math.max(r1.high,r2.high),noRetaliation};
   }
   function spell(db,slug,level,power,opts={}){
+   const entry=db.spells.find(x=>x.slug===slug);
+   const blocker=E.schoolBlocker(db,opts.target,entry?.school);
+   if(blocker)return {data:entry,level,blockedBy:blocker,base:0,result:0,killed:0,remaining:opts.target.count,mana:0,
+    isDamage:entry.category==='damage'||slug.startsWith('space-11-magic-decimate')||slug==='night-14-magic-nairas-kiss',
+    values:[],effects:[],logs:[blocker.name+' · '+blocker.specName+' — школа заблокирована.']};
    if(!db.mechanics||!opts.side)return old.spell(db,slug,level,power,opts);
    const target=opts.target||opts.side,all=allSources(db,opts.side,target),a=assembly(db,opts.side,target,all,0),d=assembly(db,target,opts.side,all,1),data=db.spells.find(x=>x.slug===slug);
    const specialist=opts.side.specialization!==false&&db.heroes.find(h=>h.slug===opts.side.hero);
@@ -329,14 +348,15 @@
    const extraPower=personal.find(t=>t.param==='spellPowerSidSet')?.value||0;
    const discount=personal.find(t=>t.param==='magicCostSidSet')?.value||0;
    const shift=num(a.hero.magicSchool?.[data?.school]),effectiveLevel=clamp(level+shift,1,4),base=old.spell(db,slug,effectiveLevel,num(power)+extraPower,{...opts,side:undefined,target:undefined,bonus:0,resistance:0});
-   const r={...base,level:effectiveLevel,logs:[],effects:all.filter(s=>['artifact','set','law','skill','faction','hero'].includes(s.kind))};
+   const r={...base,level:effectiveLevel,extraPower,discount,schoolBonus:specialist&&E.specialistSchool(specialist)===data.school?specialtyTerms(specialist,opts.side.level)[0].value:0,logs:[],effects:all.filter(s=>['artifact','set','law','skill','faction','hero'].includes(s.kind))};
    let bonus=clamp(opts.bonus,-100,1000)/100+num(a.hero.magicAttackPerBonus);if(opts.side.talents?.includes('conjurer'))bonus+=.1;
    let factor=1+bonus;factor*=Math.max(0,1+num(a.hero.outDmgMultipliers?.magic_damage));const resist=clamp(opts.resistance,0,100)/100;factor*=1-resist;factor*=Math.max(0,1+num(d.inDmgMods.magic_damage));
    r.immune=d.powers.includes('absolute-resistance')||d.immuneToMagic||num(db.mechanics.units[d.unit.slug]?.traits.spell_immunity_tier)>=data.tier;r.bonus=bonus;r.resistance=1-(1-resist)*Math.max(0,1+num(d.inDmgMods.magic_damage));
    if(r.isDamage&&r.base!=null){r.result=old.round(Math.max(0,r.base*(r.pure?1:r.immune?0:factor)));r.killed=old.losses(d.totalHp,d.hp,d.count,r.result).killed;}
    r.mana=opts.side.subclass==='ascendant'?0:Math.max(0,num(base.mana)+num(a.hero.manaCostBonus)+discount);
    if(extraPower||discount)r.logs.push(specialist.specName+' · '+(extraPower?'+'+extraPower+' к силе магии':discount+' маны'));
-   r.logs.push('Уровень с учётом экипировки: '+level+' → '+effectiveLevel,'Стоимость маны с учётом экипировки: '+r.mana);if(r.isDamage)r.logs.push('База '+r.base+'; усиление '+signed(bonus*100)+'%; сопротивление '+(r.resistance*100).toFixed(1)+'%; итог '+r.result+'.');
+   r.logs.push('Уровень с бонусами '+level+' → '+effectiveLevel,'Расход маны '+r.mana);
+   if(r.isDamage)r.logs.push('База '+r.base+(r.pure?' · чистый урон':' · усиление '+signed(bonus*100)+'% · сопротивление '+(r.resistance*100).toFixed(1)+'%')+' · итог '+r.result+'.');
    for(const source of all)if(source.ops.some(op=>op.target==='hero'&&['spellPower','spellPowerPer','magicAttackPerBonus','magicSchool','manaCostBonus','outDmgMultipliers'].includes(op.key)||op.target==='unit'&&(op.key==='inDmgMods'&&op.tag==='magic_damage'||op.key==='immuneToMagic')))r.logs.push(source.name+': '+source.details.join('; '));
    return r;
   }

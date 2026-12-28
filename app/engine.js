@@ -18,34 +18,51 @@
     const survivors=remaining<=0?0:Math.min(count,Math.ceil(remaining/hp));
     return {killed:count-survivors,survivors,remaining,topHp:survivors?remaining-(survivors-1)*hp:0};
   }
-  function primaryGrowth(db,hero,level){
+  // Wish to Learn grants one extra roll at each even level. The game does not
+  // expose the roll. Use class weights and a separate, reproducible sequence.
+  const extraLevel=(hero,level)=>hero?.specKind==='experience'&&level%2===0;
+  function primaryGrowth(db,hero,level,specialization=true){
     const g=db.advancement?.find(x=>x.faction===hero?.faction&&x.classType===hero?.classType);
     const result={attack:0,defence:0,spellPower:0,intelligence:0};
     const map={offence:'attack',defence:'defence',spell_power:'spellPower',intelligence:'intelligence'};
     for(let i=1;i<level;i++){
       const pool=g?.pools?.find(p=>i>=p.level_from&&(p.level_to==null||i<=p.level_to));
-      for(const c of pool?.chances||[])if(map[c.stat_key])result[map[c.stat_key]]+=c.chance_percent/100;
+      const rolls=specialization&&extraLevel(hero,i+1)?2:1;
+      for(const c of pool?.chances||[])if(map[c.stat_key])result[map[c.stat_key]]+=rolls*c.chance_percent/100;
     }
     return {values:result,pools:g?.pools||[],available:!!g};
   }
-  function simulateGrowth(db,hero,level,seed=1,history=[]){
+  function simulateGrowth(db,hero,level,seed=1,history=[],specialization=true){
     const awards=new Map(history.filter(x=>x.bonusStat).map(x=>[x.level,x.bonusStat]));
     const table=db.advancement?.find(x=>x.faction===hero?.faction&&x.classType===hero?.classType);
-    const values={attack:0,defence:0,spellPower:0,intelligence:0},steps=[];
+    const values={attack:0,defence:0,spellPower:0,intelligence:0},specialty={...values},steps=[];
     const map={offence:'attack',defence:'defence',spell_power:'spellPower',intelligence:'intelligence'};
     let random=(Number(seed)>>>0)||1;
+    let extraRandom=(random^0x9e3779b9)>>>0;
+    const next=x=>(Math.imul(x,1664525)+1013904223)>>>0;
     for(let from=1;from<Math.floor(clamp(level,1,50));from++){
       const pool=table?.pools?.find(p=>from>=p.level_from&&(p.level_to==null||from<=p.level_to));
       const choices=(pool?.chances||[]).filter(c=>map[c.stat_key]&&c.chance_percent>0),total=choices.reduce((a,c)=>a+c.chance_percent,0);
-      if(!total)return {values,steps,available:false};
-      random=(Math.imul(random,1664525)+1013904223)>>>0;let roll=random/4294967296*total;
-      let chosen=choices.at(-1);for(const c of choices){roll-=c.chance_percent;if(roll<0){chosen=c;break;}}
+      if(!total)return {values,specialty,steps,available:false};
+      function draw(state){
+        let roll=state/4294967296*total;
+        for(const c of choices)if((roll-=c.chance_percent)<0)return c;
+        return choices.at(-1);
+      }
+      random=next(random);
+      const chosen=draw(random);
       const key=map[chosen.stat_key];values[key]++;
+      let extra;
+      if(specialization&&extraLevel(hero,from+1)){
+        extraRandom=next(extraRandom);
+        extra=map[draw(extraRandom).stat_key];
+        specialty[extra]++;values[extra]++;
+      }
       const bonus=awards.get(from+1);
       if(statKeys.includes(bonus))values[bonus]++;
-      steps.push({level:from+1,key,chance:chosen.chance_percent,...(bonus?{bonus}:{})});
+      steps.push({level:from+1,key,chance:chosen.chance_percent,...(extra?{extra}:{}),...(bonus?{bonus}:{})});
     }
-    return {values,steps,available:!!table};
+    return {values,specialty,steps,available:!!table};
   }
   function skillBonuses(db,side){
     const result=[];
@@ -60,7 +77,13 @@
     const h=db.heroes.find(x=>x.slug===side.hero);
     const result={attack:0,defence:0,spellPower:0,intelligence:0,morale:0,luck:0,hp:0,damageMin:0,damageMax:0,speed:0,initiative:0,log:[],unresolved:[],modifiers:[]};
     for(const k of statKeys)result[k]=Number(side.stats?.[k]??h?.[k]??0);
-    if(side.projectGrowth){const g=simulateGrowth(db,h,side.level,side.growthSeed,side.levelUpHistory);if(g.available){for(const k of statKeys)result[k]=Number(h?.[k]||0)+g.values[k];result.log.push('Гипотетическая прокачка: один случайный стат за уровень по таблице класса. Это пример, не предсказание игры.');}} for(const k of ['luck','morale'])result[k]=Number(side.stats?.[k]||0);
+    const specialist=side.specialization!==false&&h?.specKind==='experience';
+    if(side.projectGrowth||specialist){
+      const g=simulateGrowth(db,h,side.level,side.growthSeed,side.levelUpHistory,specialist);
+      if(g.available)for(const k of statKeys)result[k]=side.projectGrowth?Number(h[k])+g.values[k]:result[k]+g.specialty[k];
+      if(side.projectGrowth)result.log.push('Пример распределения очков по таблице класса.');
+    }
+    for(const k of ['luck','morale'])result[k]=Number(side.stats?.[k]||0);
     const perc={};
     for(const b of skillBonuses(db,side))if(b.type==='heroStat'&&b.receiverAllegiance!=='enemy'){
       const p=b.parameters||[],key=paramMap[p[0]];
@@ -91,7 +114,8 @@
     if(side.specialization!==false)for(const term of h?.scaling?.terms||[]){
       const steps=side.level<(term.firstStepLevel||term.levelStep)?0:1+Math.floor((side.level-(term.firstStepLevel||term.levelStep))/(term.levelStep||1));
       const value=Number(term.base||0)+steps*Number(term.increment||0);
-      if(term.subject==='ownCreatures'&&term.param?.includes('DmgMods.')&&!term.receivers?.length)result.modifiers.push({param:term.param,value,source:h.specName});
+      if(term.param==='expPerBonus')result.expPerBonus=value;
+      else if(term.subject==='ownCreatures'&&term.param?.includes('DmgMods.')&&!term.receivers?.length)result.modifiers.push({param:term.param,value,source:h.specName});
       else if(value!==0)result.unresolved.push('Специализация «'+h.specName+'»: '+(h.specDescription||h.specSummary));
     }
     const equipped=Object.values(side.equipment||{}).map(s=>db.artifacts.find(x=>x.slug===s)).filter(Boolean);

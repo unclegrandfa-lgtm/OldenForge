@@ -1,5 +1,32 @@
 const test=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm');
 const app=path.resolve(__dirname,'../app');
+test('Spellbook uses a hero’s own masterful spell without changing the other side',()=>{
+ const base=harness(),state=base.snapshot(),db=base.context.DB;
+ for(const hero of db.heroes.filter(h=>h.specKind==='spell')){
+  state.sides[0].hero=hero.slug;
+  state.sides[0].level=12;
+  state.magic.spell=hero.spells[0].slug;
+  const book=harness('magic',state),html=book.node('#main').innerHTML;
+  if(['sullie','changeling-urgo'].includes(hero.slug)){
+   assert.doesNotMatch(html,/Сила магии для заклинания/);continue;
+  }
+  const special=db.spells.find(x=>x.slug===state.magic.spell+'-special');
+  assert.ok(html.includes(special.name),hero.slug);
+  assert.ok(!html.includes('data-variant='),hero.slug);
+  book.click({sideTab:'1'});
+  assert.ok(book.node('#main').innerHTML.includes('data-variant='),hero.slug);
+ }
+});
+test('A school ban survives a detached preview but never leaks to the caster',()=>{
+ const state=harness().snapshot();
+ state.sides[1].hero='shadespinner-oona';state.magic.spell='night-14-magic-nairas-kiss';
+ const h=harness('magic',state),view=()=>h.node('#main').innerHTML;
+ assert.match(view(),/Школа заблокирована/);assert.match(view(),/Пряха теней Уна/);
+ h.change({type:'checkbox',dataset:{linkBuild:'true'},checked:false});
+ assert.match(view(),/Школа заблокирована/);
+ h.click({sideTab:'1'});assert.doesNotMatch(view(),/Школа заблокирована/);
+ assert.match(view(),/Бонус школы/);
+});
 function harness(tab='build',initialState=null){
   const nodes=new Map(),events={};
   function node(id){if(!nodes.has(id))nodes.set(id,{innerHTML:'',textContent:'',value:'',open:false,dataset:{},classList:{add(){},remove(){},toggle(){}},showModal(){this.open=true;},close(){this.open=false;},focus(){},select(){},setSelectionRange(){}});return nodes.get(id);}

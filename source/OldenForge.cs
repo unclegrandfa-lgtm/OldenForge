@@ -21,7 +21,7 @@ internal sealed class ForgeWindow : Form
     private const string Origin = "https://oldenforge.local/";
     public ForgeWindow()
     {
-        Text = "OldenForge 1.12.4 — Мастерская героя";
+        Text = "OldenForge 1.12.5 — Мастерская героя";
         StartPosition = FormStartPosition.CenterScreen;
         Size = new Size(1250, 1300);
         MinimumSize = new Size(800, 620);
@@ -106,7 +106,7 @@ internal sealed class ForgeWindow : Form
             if (action == "language")
             {
                 english = data.ContainsKey("language") && Convert.ToString(data["language"]) == "en";
-                Text = "OldenForge 1.12.4 — " + (english ? "Hero Workshop" : "Мастерская героя");
+                Text = "OldenForge 1.12.5 — " + (english ? "Hero Workshop" : "Мастерская героя");
                 return;
             }
             if (action == "checkUpdate")
@@ -116,7 +116,7 @@ internal sealed class ForgeWindow : Form
                     ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
                     using (var client = new UpdateClient())
                     {
-                        client.Headers[HttpRequestHeader.UserAgent] = "OldenForge/1.12.4";
+                        client.Headers[HttpRequestHeader.UserAgent] = "OldenForge/1.12.5";
                         string response;
                         using (var stream = await client.OpenReadTaskAsync(new Uri("https://olden-era.gameatlas.games/content/olden-era/v1/manifest.json")))
                         using (var bytes = new MemoryStream())
@@ -157,7 +157,7 @@ internal sealed class ForgeWindow : Form
                         using (var sha = System.Security.Cryptography.SHA256.Create())
                         {
                             string digest = BitConverter.ToString(sha.ComputeHash(bytes)).Replace("-", "").ToLowerInvariant();
-                            if (digest != "0135a9dbe892bdc068841c2b290f5e5bde3913776183e4bed8fef0b753474dc1")
+                            if (digest != "fe0a0fa7e32c30a815f1fbf3168b0c6e8dff668e8b32d1ca6c6dc0e531b44099")
                                 throw new InvalidDataException(english ? "Unverified pack. Use the data pack shipped with this release." : "Непроверенный пакет. Выберите пакет данных из этой версии OldenForge.");
                         }
                         var package = json.Deserialize<Dictionary<string, object>>(Encoding.UTF8.GetString(bytes));

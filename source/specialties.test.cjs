@@ -37,9 +37,9 @@ test('Typhona thresholds are reversible and skip unrelated creatures',()=>{
  close(E.unitStats(DB,{...h,level:5,specialization:false}).attack,u.attack);
  close(E.unitStats(DB,{...h,unit:'angel'}).hp,E.unitStats(DB,side('angel')).hp);
 });
-test('Experience, movement and mana are independent of primary stats',()=>{
+test('Experience and attribute rewards coexist with other resource specialties',()=>{
  const k=E.heroStats(DB,forHero('kelarr-son-of-navarr',20));
- close(k.expPerBonus,.5);close(k.spellPower,0);
+ close(k.expPerBonus,.5);close(k.attack+k.defence+k.spellPower+k.intelligence,10);
  const specialist=param=>DB.heroes.find(h=>h.scaling?.terms.some(t=>t.param===param)).slug;
  close(E.heroResources(DB,forHero(specialist('movementPerBonus'),16)).movement,192.5);
  close(E.heroResources(DB,{...forHero(specialist('manaBonusPercent'),8),resources:{mana:100}}).mana,130);

@@ -4,6 +4,74 @@ q('.more-menu').open=true;click('[data-tab="saved"]');click('[data-load-example=
 assert('Sets stay in workspace',rect(q('.set-strip')).bottom<=innerHeight+1);tab('build');q('.more-menu').open=true;click('[data-tab="saved"]');click('#new-scenario');click('[data-add-skill]');const picker=q('#picker'),pr=rect(picker);assert('Large skill picker',picker.open&&pr.width>=innerWidth*.85&&pr.height>=innerHeight*.8,{w:pr.width,h:pr.height});assert('Picker hides extra table explanations',!q('#picker-list').textContent.includes('доля веса, не итоговый шанс'));picker.dispatchEvent(new MouseEvent('click',{bubbles:true,clientX:0,clientY:0}));assert('Backdrop dismisses picker',!picker.open);click('.hero-select');click('[data-picker-filter=""]');const long=DB.heroes.reduce((a,b)=>a.name.length>b.name.length?a:b);click('[data-picker-id="'+long.slug+'"]');const name=q('.hero-row .hero-name'),identity=q('.hero-identity'),portraitBox=rect(q('.hero-row .portrait'));assert('Full long hero name under portrait',name.textContent===long.name&&getComputedStyle(name).whiteSpace==='normal'&&rect(name).top>=portraitBox.bottom&&identity.scrollHeight<=identity.clientHeight+1,{name:name.textContent,scroll:identity.scrollHeight,client:identity.clientHeight});
 // A real subclass description is retained in both hero cards.
 click('.hero-select');click('[data-picker-filter=""]');click('[data-picker-id="stinger"]');click('[data-build-section="talents"]');for(const id of ['custodian','blademaster']){const el=q('[data-talent="'+id+'"]');el.checked=true;el.dispatchEvent(new Event('change',{bubbles:true}));}tab('artifacts');const sub=q('[data-hero-feature="protector-of-jadame"]');sub.dispatchEvent(new PointerEvent('pointerover',{bubbles:true}));assert('Subclass icon shows the full name and effect on hover',!q('#hero-feature-tooltip').hidden&&q('#hero-feature-tooltip').textContent.includes('Защитник Джадама')&&q('#hero-feature-tooltip').textContent.includes('+2'));assert('Subclass uses an icon without adding text rows',q('.hero-feature-rail').contains(sub)&&!q('.hero-subclass'));
-tab('magic');click('[data-magic-school="space"]');change(q('#magic-spell-select'),'space-11-magic-decimate');const uses=q('[data-magic="uses"]');assert('Guillotine exposes cast counter',!!uses);change(uses,3);assert('Counter changes current result and shows casualties',q('[data-magic="uses"]').value==='3'&&q('.spell-casualties')&&q('.spell-effects').textContent.includes('×3'));click('[data-magic-level="'+4+'"]');change(q('[data-magic-initial]'),40);assert('Execution checks initial target count',q('.spell-effects').textContent.includes('Добивание:')&&q('.spell-casualties b').textContent.includes('10 / 10'));click('[data-magic-level="'+1+'"]');assert('No long decimal tails in computed output',!q('#main').textContent.match(/\d[.,]\d{8,}/));
+tab('magic');click('[data-magic-school="space"]');click('[data-spell-group="damage"]');click('[data-spell="space-11-magic-decimate"]');const uses=q('[data-magic="uses"]');assert('Guillotine exposes cast counter',!!uses);change(uses,3);assert('Counter changes current result and shows casualties',q('[data-magic="uses"]').value==='3'&&q('.spell-casualties')&&q('.spell-effects').textContent.includes('×3'));click('[data-magic-level="'+4+'"]');change(q('[data-magic-initial]'),40);assert('Execution checks initial target count',q('.spell-effects').textContent.includes('Добивание:')&&q('.spell-casualties b').textContent.includes('10 / 10'));click('[data-magic-level="'+1+'"]');assert('No long decimal tails in computed output',!q('#main').textContent.match(/\d[.,]\d{8,}/));
+tab('codex');
+assert('Encyclopedia follows spells',q('.primary-nav [data-tab="magic"]').nextElementSibling.dataset.tab==='codex');
+click('[data-codex-type="heroes"]');
+const roster=[...document.querySelectorAll('.bk-card')];
+assert('Every hero has a header specialty and compact skill and army rows',roster.length===108&&roster.every(card=>card.querySelectorAll('.bk-head>img').length===2&&card.querySelector('.bk-spec-name')&&card.querySelector('.bk-copy')&&card.querySelector('.bk-start')&&card.querySelector('.bk-army')&&!card.querySelector('.bk-start small,.bk-army small')));
+assert('The first hero shows the full ability effect without hovering',q('.bk-copy').textContent.includes('20%'));
+for(const category of ['units','skills']){
+ click('[data-codex-type="'+category+'"]');
+ if(category==='units'){
+   const portraits=[...document.querySelectorAll('.bk-card .bk-head>img')];
+   const offsets=portraits.map(img=>{const card=rect(img.closest('.bk-card')),p=rect(img);return [p.x-card.x,p.y-card.y,p.width,p.height]});
+   assert('All creature portraits have equal top and left insets',portraits.length>100&&offsets.every(([left,top,w,h])=>Math.abs(left-top)<.5&&left>=8&&w===h&&w===offsets[0][2]),offsets.slice(0,3));
+   assert('All stat ranges fit the card', [...document.querySelectorAll('.bk-mini,.bk-mini span')].every(row=>row.scrollWidth<=row.clientWidth+1));
+   assert('One keyboard entry point for creature cards',document.querySelectorAll('.bk-list button[tabindex="0"]').length===1);
+ }
+ const badge=q('[data-book-tip]');
+ badge.scrollIntoView({block:'center',behavior:'instant'});
+ const r=rect(badge),hit=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);
+ assert(category+' icon hit target',hit?.closest('button')===badge);
+ badge.focus({preventScroll:true});
+ assert(category+' tooltip on focus',!q('#hero-feature-tooltip').hidden&&q('#hero-feature-tooltip strong').textContent.length);
+ click(hit);
+ assert(category+' detail on click',q('#detail').open&&q('#hero-feature-tooltip').hidden);
+ click('#close-detail');
+}
+click('[data-codex-type="laws"]');click('.bk-law');
+assert('Law prices are inline',!q('#detail').open&&q('.bk-law-level i'));
+click('[data-codex-type="classes"]');click('[data-book-mode="alt"]');
+const talents=document.querySelectorAll('.bk-card');
+assert('All twenty talents fit',talents.length===20&&rect(talents[19]).bottom<=innerHeight+1);
+click('[data-codex-type="abilities"]');
+const query=q('#codex-search');query.focus();query.value='атака';query.setSelectionRange(2,2);
+query.dispatchEvent(new Event('input',{bubbles:true}));
+assert('Search keeps caret and focus',query===document.activeElement&&query.selectionStart===2);
+q('.more-menu').open=true;click('[data-tab="saved"]');click('#new-scenario');tab('build');
+const resetY=rect(q('[data-reset-hero]')).y;
+assert('Reset and growth details share the level row',!q('[data-growth-roll]')&&['.growth-controls input[data-field="level"]','[data-growth-info]'].every(s=>Math.abs(rect(q(s)).y-resetY)<1));
+q('[data-level-offer]').focus();
+assert('No promotion comparison popup',!q('#stat-comparison'));
+click('[data-add-skill]');q('.skill-pick-card').focus();
+assert('No skill comparison popup',!q('#stat-comparison'));
+q('#picker').close();
+click('[data-perk-slot]');q('[data-wheel-perk]').focus();
+assert('No perk comparison popup',!q('#stat-comparison'));
+click('[data-close-perks]');tab('artifacts');
+const probe=q('#artifact-search');
+probe.value='Доспехи божественности';probe.dispatchEvent(new Event('input',{bubbles:true}));
+const stat=k=>q('[data-stat-total="'+k+'"]').firstChild.textContent;
+const item=q('[data-equip-item]'),beforeAttack=stat('attack');
+item.focus();
+const expected=['attack','mana'].map(k=>q('#artifact-tooltip [data-compare="'+k+'"] b')?.textContent);
+assert('Equipment preview leaves the build intact',expected.every(Boolean)&&stat('attack')===beforeAttack&&expected[0]!==beforeAttack,expected);
+click(item);
+assert('Equipping matches the preview',expected[0]===stat('attack')&&expected[1]===stat('mana'),expected);
+tab('battle');
+const positions=()=>[...document.querySelectorAll('.compact-unit-pick img')].map(img=>rect(img).top);
+const top=positions();click('.battle-options>summary');
+assert('Battle settings preserve aligned portraits',top.length===2&&top[0]===top[1]&&positions().every(y=>y===top[0]));
+const teams=[...document.querySelectorAll('.combatant')];
+click(teams[1].querySelector('.battle-options>summary'));
+assert('Each team can expand settings in place',teams.every(team=>{
+ const settings=team.querySelector('.combatant-scroll .battle-options[open] .battle-settings');
+ return settings&&rect(settings).left>=rect(team).left&&rect(settings).right<=rect(team).right&&rect(settings).height>0;
+}));
+assert('Complete forecast stays visible',rect(q('.forecast-metrics')).height>0);
+click(teams[1].querySelector('[data-close-conditions]'));
+assert('Closing opponent settings preserves player settings',teams[0].querySelector('.battle-options').open&&!teams[1].querySelector('.battle-options').open);
+click('[data-close-conditions]');
 assert('No runtime errors',!errors.length,errors);assert('Synchronous interaction stays below 500ms',timings.every(x=>x.ms<500),timings);await wait(700);
 }catch(e){errors.push(e.stack);}const out=document.createElement('pre');out.id='interaction-results';out.hidden=true;out.textContent=JSON.stringify({checks,timings,errors,width:innerWidth,height:innerHeight,font:getComputedStyle(document.body).fontFamily});document.body.appendChild(out);})();

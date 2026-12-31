@@ -27,10 +27,10 @@ test('A school ban survives a detached preview but never leaks to the caster',()
  h.click({sideTab:'1'});assert.doesNotMatch(view(),/Школа заблокирована/);
  assert.match(view(),/Бонус школы/);
 });
-function harness(tab='build',initialState=null){
+function harness(tab='build',initialState=null,language='ru'){
   const nodes=new Map(),events={};
   function node(id){if(!nodes.has(id))nodes.set(id,{innerHTML:'',textContent:'',value:'',open:false,dataset:{},classList:{add(){},remove(){},toggle(){}},showModal(){this.open=true;},close(){this.open=false;},focus(){},select(){},setSelectionRange(){}});return nodes.get(id);}
-  const storage=new Map();if(initialState)storage.set('oldenforge.current',JSON.stringify(initialState));const context={console,document:{querySelector:node,querySelectorAll:()=>[],addEventListener:(name,fn)=>events[name]=fn},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},location:{hash:'#'+tab},history:{replaceState(){}},setTimeout:fn=>{fn();return 1;},clearTimeout(){},scrollY:0,scrollTo(){}};context.window=context;context.globalThis=context;vm.createContext(context);
+  const storage=new Map([['oldenforge.language',language]]);if(initialState)storage.set('oldenforge.current',JSON.stringify(initialState));const context={console,document:{querySelector:node,querySelectorAll:()=>[],addEventListener:(name,fn)=>events[name]=fn},localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},location:{hash:'#'+tab},history:{replaceState(){}},setTimeout:fn=>{fn();return 1;},clearTimeout(){},scrollY:0,scrollTo(){}};context.window=context;context.globalThis=context;vm.createContext(context);
   const index=fs.readFileSync(path.join(app,'index.html'),'utf8');for(const match of index.matchAll(/<script src="([^"]+)"[^>]*><\/script>/g)){const name=match[1];vm.runInContext(fs.readFileSync(path.join(app,name),'utf8'),context,{filename:name});}
   return{node,context,snapshot(){return JSON.parse(storage.get('oldenforge.current'));},click(dataset,id){events.click({target:{closest:()=>({dataset,id})}});},input(el){events.input({target:el});},change(el){events.change({target:el});}};
 }
@@ -54,12 +54,12 @@ test('Creature picker groups the current faction by ascending tiers',()=>{const 
 test('Epic filter exposes neutral tier-eight dragons and balance sentinels, but no avatar',()=>{const h=harness('battle');h.click({pick:'units',side:'0'});h.click({unitRoster:'epic'});const html=h.node('#picker-list').innerHTML;assert.ok(html.includes('data-picker-id="magic-dragon"'));assert.ok(html.includes('data-picker-id="sentinel"'));assert.ok(!html.includes('data-picker-id="avatar"'));});
 test('Auxiliary roster exposes larvae, avatar and star children regardless of faction filter',()=>{const h=harness('battle');h.click({pick:'units',side:'0'});h.click({unitRoster:'support'});const html=h.node('#picker-list').innerHTML;for(const id of ['lava-larva','avatar','star-child'])assert.ok(html.includes('data-picker-id="'+id+'"'));h.click({pickerId:'avatar'});assert.equal(h.node('#picker').open,false);assert.ok(h.node('#main').innerHTML.includes('Аватар'));});
 test('All-perks toggle is gated by a matching artifact and can return a skill to manual selection',()=>{const imported=harness().snapshot();imported.sides[0].skills['skill-assault']=3;const h=harness('build',imported);h.click({allPerks:'skill-assault'});let html=h.node('#main').innerHTML;assert.ok(/data-all-perks="skill-assault" disabled/.test(html));h.click({equipItem:'holy-sigil-of-the-second-man-artifact'});html=h.node('#main').innerHTML;assert.ok(/class="all-perks-toggle active"[^>]*data-all-perks="skill-assault"/.test(html));h.click({allPerks:'skill-assault'});assert.ok(/data-all-perks="skill-assault"  aria-pressed="false"/.test(h.node('#main').innerHTML));h.click({allPerks:'skill-assault'});assert.ok(/class="all-perks-toggle active"[^>]*data-all-perks="skill-assault"/.test(h.node('#main').innerHTML));});
-test('Spellbook starts from schools and changing a school replaces the spell choices',()=>{const h=harness('magic');h.click({magicSchool:'day'});const html=h.node('#main').innerHTML;assert.ok(html.includes('id="magic-spell-select"'));assert.ok(html.includes('spell-calculator-grid'));assert.ok(html.includes('data-magic-school="day" class="school-tab active"'));assert.ok(!html.includes('data-spell="'+h.context.DB.spells.find(s=>s.name==='Молния').slug+'"'));const spell=h.context.DB.spells.find(s=>s.school==='day');h.change({id:'magic-spell-select',value:spell.slug,dataset:{}});assert.ok(h.node('#main').innerHTML.includes('<h2>'+spell.name+'</h2>'));});
-test('About dialog exposes version, real update check and compatible package installation',()=>{const h=harness();h.click({},'about');assert.ok(h.node('#detail-body').innerHTML.includes('OldenForge 1.12'));assert.ok(h.node('#detail-body').innerHTML.includes('id="install-data-update"'));assert.ok(h.node('#update-status').textContent.includes('Windows')); });
+test('Spellbook starts from schools and changing a school replaces the spell choices',()=>{const h=harness('magic');h.click({magicSchool:'day'});const html=h.node('#main').innerHTML;assert.ok(html.includes('id="magic-spell-select"'));assert.ok(html.includes('spell-calculator-grid'));assert.ok(html.includes('data-magic-school="day" class="school-tab active"'));assert.ok(!html.includes('data-spell="'+h.context.DB.spells.find(s=>s.name==='Молния').slug+'"'));const spell=h.context.DB.spells.find(s=>s.school==='day');h.click({spellGroup:'buff'});assert.doesNotMatch(h.node('#main').innerHTML,/data-spell="day-1-magic-healing-water"/);h.click({spell:spell.slug});assert.ok(h.node('#main').innerHTML.includes('<h2>'+spell.name+'</h2>'));});
+test('About dialog exposes version, real update check and compatible package installation',()=>{const h=harness();h.click({},'about');assert.ok(h.node('#detail-body').innerHTML.includes('OldenForge 1.14.1'));assert.ok(h.node('#detail-body').innerHTML.includes('id="install-data-update"'));assert.ok(h.node('#update-status').textContent.includes('Windows')); });
 test('Built-in full-wheel example exposes all eight skills and sixteen orbit perk buttons',()=>{const h=harness('saved');const i=h.context.EXAMPLES.findIndex(x=>x.name.includes('Восемь навыков'));h.click({loadExample:String(i)});const html=h.node('#main').innerHTML;assert.equal((html.match(/class="wheel-node /g)||[]).length,8);assert.equal((html.match(/class="perk-slot orbit-perk /g)||[]).length,16);assert.equal((html.match(/class="wheel-perk /g)||[]).length,0);});
 test('Artifact pagination appears once and limits the visible catalogue without hiding later items',()=>{const h=harness('artifacts');let html=h.node('#main').innerHTML;assert.equal((html.match(/data-equip-item=/g)||[]).length,20);assert.equal((html.match(/class="catalog-pages"/g)||[]).length,1);assert.ok(html.includes('data-artifact-page="1"'));assert.ok(html.indexOf('class="catalog-pages"')>html.indexOf('data-equip-item="'+h.context.DB.artifacts[19].slug+'"'));h.click({artifactPage:'1'});html=h.node('#main').innerHTML;assert.equal((html.match(/data-equip-item=/g)||[]).length,20);assert.ok(html.includes('data-equip-item="'+h.context.DB.artifacts[20].slug+'"'));});
 
-test('Equipment screen exposes every slot around a silhouette and keeps the catalogue beside it',()=>{const h=harness('artifacts'),html=h.node('#main').innerHTML;assert.equal((html.match(/data-doll-slot=/g)||[]).length,14);assert.ok(html.includes('paperdoll.svg'));assert.ok(html.includes('artifact-library panel'));assert.ok(html.includes('Мувы / день'));assert.ok(html.includes('game/stat-icons/mana.png'));});
+test('Equipment screen exposes every slot around a silhouette and keeps the catalogue beside it',()=>{const h=harness('artifacts'),html=h.node('#main').innerHTML;assert.equal((html.match(/data-doll-slot=/g)||[]).length,14);assert.ok(html.includes('paperdoll.svg'));assert.ok(html.includes('artifact-library panel'));assert.ok(html.includes('Движение'));assert.ok(html.includes('game/stat-icons/mana.png'));});
 test('Selecting a paperdoll slot filters the catalogue and equipping targets that slot',()=>{const h=harness('artifacts');h.click({dollSlot:'ring2'});let html=h.node('#main').innerHTML;assert.ok(html.includes('Слот: Кольцо 2'));assert.ok(!html.includes('data-equip-item="angelic-alliance-armor-of-wonder-artifact"'));h.click({equipItem:'alchemist-ring-hat-artifact'});html=h.node('#main').innerHTML;assert.ok(html.includes('data-unequip="ring2"'));assert.ok(html.includes('data-artifact-tip="alchemist-ring-hat-artifact"'));h.click({clearEquipmentFocus:'true'});assert.ok(!h.node('#main').innerHTML.includes('slot-filter-pill'));});
 test('Battle screen has vertical unit stats including luck and morale, with secondary conditions folded',()=>{const h=harness('battle'),html=h.node('#main').innerHTML;assert.equal((html.match(/class="unit-stat-column"/g)||[]).length,2);assert.equal((html.match(/class="panel combatant"/g)||[]).length,2);assert.ok(html.includes('game/stat-icons/luck.png'));assert.ok(html.includes('game/stat-icons/morale.png'));assert.ok(html.includes('forecast-metrics'));assert.ok(!html.includes('ПОДГОТОВЬ СРАЖЕНИЕ'));});
 
@@ -225,4 +225,152 @@ test('English data covers every catalog entry, skill rank and perk',()=>{
  for(const list of [d.heroes,d.units,d.skills,d.talents,d.classes,d.artifacts,d.sets,d.spells])for(const entry of list)check(entry.name);
  for(const s of d.skills){for(let i=1;i<=3;i++)check(E.skillDescription(s,i));for(const p of s.perks){check(p.name);check(p.description)}}
  for(const s of d.spells.filter(x=>!x.slug.endsWith('-special')))assert.ok(e.spells[s.slug].every(t=>t&&!/\{\d|undefined/.test(t)));
+});
+
+test('Codex indexes every selectable law in both branches of every faction',()=>{
+ const h=harness('codex'),db=h.context.DB,view=()=>h.node('#main').innerHTML;
+ h.click({codexType:'laws'});
+ const playable=db.laws.filter(l=>l.group_label);
+ assert.equal(playable.length,193);
+ for(const faction of new Set(playable.map(l=>l.faction_id))){
+  h.click({bookRace:faction});
+  for(const branch of ['Army','Faction']){
+   h.change({id:'book-filter',value:branch,dataset:{}});
+   const expected=playable.filter(l=>l.faction_id===faction&&l.group_label===branch);
+   assert.ok(expected.length>0);
+   assert.doesNotMatch(view(),/data-book-open="laws\//);
+   const blocks=[...view().matchAll(/data-book-law="laws\/([^"]+)"([\s\S]*?)<\/article>/g)];
+   expected.sort((a,b)=>a.line_index-b.line_index||a.group_position-b.group_position);
+   assert.deepEqual(blocks.map(m=>m[1]),Array.from(expected,l=>l.law_id));
+   for(const [i,law] of expected.entries()){
+    const costs=[...blocks[i][2].matchAll(/aria-label="Цена (\d+)"/g)].map(m=>Number(m[1]));
+    assert.deepEqual(costs,Array.from(law.levels,l=>l.cost));
+   }
+  }
+ }
+});
+test('Codex keeps hero ranks, distinguishes choices, shows Focus including free actions, and supports returning',()=>{
+ const h=harness('codex'),db=h.context.DB,body=()=>h.node('#detail-body').innerHTML;
+ let second=0;
+ for(const hero of db.heroes){
+  h.click({bookOpen:'heroes/'+hero.slug});
+  assert.ok(body().includes('История героя')&&!body().includes('Стартовые перки'));
+  const tile=h.node('#main').innerHTML.split('data-book-open="heroes/'+hero.slug+'"')[1].split('</button>')[0];
+  for(const image of [hero.specIcon,...hero.army.map(x=>x.icon),...hero.skills.map(x=>x.icon)])assert.ok(tile.includes(image.slice(1)),hero.name);
+  for(const stack of hero.army)assert.ok(tile.includes(stack.count));
+  assert.ok(body().includes(hero.classType==='magic'?'Маг':'Воин'));
+  for(const skill of hero.skills){
+   const rank=db.skills.find(s=>s.slug===skill.slug).ranks.findIndex(r=>r.name===skill.name)+1;
+   assert.equal(h.context.ForgeHeroBook[hero.slug].start[skill.slug],rank);
+   if(rank===2){second++;assert.match(tile,/ II</);}
+  }
+ }
+ assert.equal(second,6);
+ h.click({bookOpen:'units/angel'});assert.match(body(),/Расход концентрации · 1/);assert.doesNotMatch(body(),/Храм · Храм/);
+ h.click({bookOpen:'abilities/morning-dew'});assert.match(body(),/Без затрат концентрации/);
+ h.click({bookBack:'1'});assert.equal(h.node('#detail-title').textContent,'Ангел');
+});
+test('Codex links, assets, search and localized descriptions in both languages',()=>{
+ for(const lang of ['ru','en']){
+  const h=harness('codex',null,lang),view=()=>h.node('#main').innerHTML;
+  const ids=new Set(),links=new Set(),images=new Set();
+  for(const [section,count] of Object.entries({heroes:108,units:154,abilities:344,laws:193,skills:31,perks:186,classes:24,talents:20,artifacts:172,spells:83})){
+   const parent={perks:'skills',talents:'classes'}[section];
+   h.click({codexType:parent||section});
+   if(parent)h.click({bookMode:'alt'});
+   if(lang==='en')assert.doesNotMatch(view().replace(/<[^>]+>/g,''),/[а-яё]/i);
+   if(section==='laws'){
+    assert.equal((view().match(/data-book-law=/g)||[]).length,count);
+    for(const [,url] of view().matchAll(/src="([^"]+)"/g))images.add(url);
+    continue;
+   }
+   const cards=[...view().matchAll(/data-book-open="([^"]+)"/g)].map(m=>m[1]);
+   assert.equal(new Set(cards).size,count,section);
+   for(const id of cards){
+    ids.add(id);h.click({bookOpen:id});
+    const html=h.node('#detail-body').innerHTML;
+    assert.doesNotMatch(html,/undefined|\[object Object\]|NaN|\{\d+\}|\[icon:/);
+    if(lang==='en')assert.doesNotMatch(html.replace(/<[^>]+>/g,''),/[а-яё]/i);
+    for(const [,url] of html.matchAll(/src="([^"]+)"/g))images.add(url);
+    for(const [,link] of html.matchAll(/data-book-open="([^"]+)"/g))links.add(link);
+   }
+  }
+  for(const link of links)assert.ok(ids.has(link),link);
+  for(const url of images)assert.ok(fs.existsSync(path.join(app,url)),url);
+  h.click({codexType:'artifacts'});
+  h.input({id:'codex-search',dataset:{},value:lang==='ru'?'Перстень алхимика':'Alchemist'});
+  assert.match(view(),/alchemist-ring-hat-artifact/);
+  if(lang==='ru'){assert.match(view(),/к.атаке и.силе магии/);assert.doesNotMatch(view(),/Spell Power/);}
+ }
+});
+
+test('Toolbar and school icons use distinct local SVG definitions',()=>{
+ const html=fs.readFileSync(path.join(app,'index.html'),'utf8');
+ const js=fs.readFileSync(path.join(app,'app.js'),'utf8');
+ const ids=Array.from(html.matchAll(/<path id="of-([\w-]+)"/g),m=>m[1]);
+ assert.equal(new Set(ids).size,ids.length);
+ const names=['day','night','primal','space','neutral','locked',
+  ...Array.from(html.matchAll(/<use href="#of-([\w-]+)"/g),m=>m[1]),
+  ...Array.from(js.matchAll(/uiIcon\(['"]([\w-]+)['"]\)/g),m=>m[1])];
+ for(const name of names)assert.ok(ids.includes(name),name);
+});
+test('Windows icon embeds matching PNG dimensions for every DPI variant',()=>{
+ const ico=fs.readFileSync(path.join(app,'../forge.ico'));
+ assert.equal(ico.readUInt16LE(2),1);
+ const sizes=[];
+ for(let i=0;i<ico.readUInt16LE(4);i++){
+  const entry=6+i*16,size=ico[entry]||256,offset=ico.readUInt32LE(entry+12);
+  sizes.push(size);
+  assert.equal(ico.readUInt32BE(offset),0x89504e47);
+  for(const axis of [16,20])assert.equal(ico.readUInt32BE(offset+axis),size);
+ }
+ assert.deepEqual(sizes,[16,20,24,32,40,48,64,96,128,256]);
+});
+
+test('Codex skill and perk filters match all 12 class tables, including the Necropolis exclusion',()=>{
+ const h=harness('codex'),db=h.context.DB,view=()=>h.node('#main').innerHTML;
+ h.click({codexType:'skills'});
+ for(const {faction,classType} of db.advancement){
+  h.click({bookRace:faction});
+  h.change({id:'book-filter',value:classType,dataset:{}});
+  const expected=db.skills.filter(s=>s.chances.offers.some(o=>o.faction_id===faction&&o.class_type===classType&&o.base_weight>0));
+  for(const [mode,section,ids] of [['main','skills',expected.map(s=>s.slug)],['alt','perks',expected.flatMap(s=>s.perks.map(p=>p.id))]]){
+   h.click({bookMode:mode});
+   const links=Array.from(view().matchAll(/data-book-open="([^"]+)"/g),m=>m[1]);
+   assert.deepEqual(links.sort(),Array.from(ids,id=>section+'/'+id).sort());
+   if(faction==='undead')assert.doesNotMatch(view(),/data-book-(?:tip|open)="(?:skills\/skill-|perks\/)leadership/);
+  }
+ }
+});
+test('Codex puts each upgrade pair beside its base and exposes ability and perk details',()=>{
+ const h=harness('codex'),db=h.context.DB,view=()=>h.node('#main').innerHTML;
+ h.click({codexType:'units'});
+ const groups=view().split('<section class="bk-group">').slice(1).map(group=>Array.from(group.matchAll(/data-book-open="units\/([^"]+)"/g),m=>m[1]));
+ const normal=groups.filter(g=>g.length===3);
+ assert.equal(normal.length,42);
+ for(const group of normal)assert.deepEqual(group.map(id=>db.units.find(u=>u.slug===id).variant),['base','upgrade','upgradeAlt']);
+ assert.ok(groups.some(g=>g.length===1&&g[0]==='lava-larva'));
+ for(const a of db.units.flatMap(u=>u.abilities).filter(a=>a.kind!=='class'))assert.ok(view().includes('data-book-tip="abilities/'+a.slug+'"'));
+ h.click({codexType:'skills'});
+ for(const p of db.skills.flatMap(s=>s.perks))assert.ok(view().includes('data-book-tip="perks/'+p.id+'"'));
+ const p=db.skills[0].perks[0];
+ h.click({bookTip:'perks/'+p.id});assert.equal(h.node('#detail-title').textContent,p.name);
+});
+
+test('Codex combines artifact slot and rarity filters independently',()=>{
+ const h=harness('codex'),items=h.context.DB.artifacts;
+ h.click({codexType:'artifacts'});
+ const a=items[0];
+ function check(expected){
+  const shown=Array.from(h.node('#main').innerHTML.matchAll(/data-book-open="artifacts\/([^"]+)"/g),m=>m[1]);
+  assert.deepEqual(shown.sort(),Array.from(expected,x=>x.slug).sort());
+ }
+ h.click({bookSlot:a.slot});
+ check(items.filter(x=>x.slot===a.slot));
+ h.change({id:'book-filter',value:a.rarity,dataset:{}});
+ check(items.filter(x=>x.slot===a.slot&&x.rarity===a.rarity));
+ h.click({bookSlot:''});
+ check(items.filter(x=>x.rarity===a.rarity));
+ h.change({id:'book-filter',value:'',dataset:{}});
+ check(items);
 });

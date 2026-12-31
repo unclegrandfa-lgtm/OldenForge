@@ -6,6 +6,8 @@ The MIT license in this repository applies to original OldenForge code. Bundled 
 
 Game names, descriptions, icons, images, fonts, and extracted game data remain with their respective rights holders, including Ubisoft, Hooded Horse, and Unfrozen. They are not licensed under OldenForge's MIT license. This is an independent fan application with no affiliation or endorsement.
 
+Hero biographies, mottos and starting skill ranks in `app/codex-data.js` come from Steam build 27570980. The calculator database remains on build 27416097.
+
 Affected paths include `app/game/`, `app/database.js`, `app/database.json`, `app/advancement.js`, `app/perks.js`, `app/mechanics.js`, game data packages in `updates/`, and game-derived text in example scenarios.
 
 Data and image references: [OldenEra.gg](https://www.oldenera.gg/database), [Olden Era Game Atlas](https://olden-era.gameatlas.games/). The included game snapshot is version 0.82.24, Steam build 27416097. Formula references are recorded in `source/HERO-STRIKE.md`.

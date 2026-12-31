@@ -49,7 +49,7 @@ try{
   assert('Battle titles',all('.combatant>.panel-heading,.results>.panel-heading').every(el=>+getComputedStyle(el).fontWeight>=700));
   chooseHero('kelarr-son-of-navarr');
   const aligned=selector=>{
-   const rows=all('.combatant-scroll '+selector);
+   const rows=all('.combatant '+selector);
    assert('Matching positions '+selector,rows.length===2&&Math.abs(box(rows[0]).top-box(rows[1]).top)<1.1,rows.map(el=>box(el).top));
   };
   const checkCommon=()=>['.combat-hero-stats','.combat-unit','.unit-stat-column','.compact-unit-pick img','input[data-field="count"]','input[data-field="level"]','.battle-options>summary'].forEach(aligned);

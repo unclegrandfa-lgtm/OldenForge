@@ -71,7 +71,7 @@ const observer=new MutationObserver(records=>{
 });
 function apply(){
  observer.disconnect();document.documentElement.lang=lang;
- toggle.textContent=lang==='en'?'RU  ·  Русский':'EN  ·  English';
+ (toggle.querySelector('span')||toggle).textContent=lang==='en'?'RU  ·  Русский':'EN  ·  English';
  if(lang==='en'){
   localize(document.body);
   observer.observe(document.body,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:attrs});

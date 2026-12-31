@@ -130,7 +130,9 @@ button{transition:background-color .12s,border-color .12s,color .12s,box-shadow 
 .wheel-skill-label>span{display:-webkit-box;font-size:clamp(9px,1.8cqw,14px)}
 .set-pill{max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(max-height:650px){.layout-v14 .editable-summary{min-height:110px;padding-block:5px}.layout-v14 .editable-summary>.hero-row{min-height:96px}.stat-editor-compact .editable-stat{grid-template-rows:32px 25px 22px}.stat-editor-compact .stat-row-head{margin-bottom:3px}.artifact-inspector{min-height:64px;max-height:64px}.artifact-library-head h2{display:none}.artifact-library-head{padding-block:5px}.artifact-inspector .equipped-detail{gap:6px;min-height:24px;padding-bottom:4px}.artifact-inspector .equipped-detail>img{width:24px;height:24px}.artifact-inspector .equipped-detail strong{font-size:12px}.inspector-properties .artifact-benefit,.inspector-properties>p{font-size:11px}.set-strip{min-height:28px}.hero-subclass{font-size:10px}}
-@media(max-width:950px){.primary-nav .nav{font-size:11px;padding-inline:8px;gap:6px}.primary-nav [data-tab="battle"]>span:last-child,.primary-nav [data-tab="magic"]>span:last-child{font-size:0}.primary-nav [data-tab="battle"]>span:last-child::after{content:'Бой';font-size:11px}.primary-nav [data-tab="magic"]>span:last-child::after{content:'Заклинания';font-size:11px}}
+@media(max-width:950px){.primary-nav .nav{font-size:11px;padding-inline:8px;gap:6px}.primary-nav [data-tab="battle"]>span:last-child,.primary-nav [data-tab="magic"]>span:last-child{font-size:0}.primary-nav [data-tab="battle"]>span:last-child::after{content:'Бой';font-size:11px}.primary-nav [data-tab="magic"]>span:last-child::after{content:'Заклинания';font-size:11px}
+:lang(en) .primary-nav [data-tab="battle"]>span:last-child::after{content:'Battle'}
+:lang(en) .primary-nav [data-tab="magic"]>span:last-child::after{content:'Spells'}}
 .magic-detail-card{padding:16px}
 .spell-showcase{gap:12px;padding-bottom:11px;align-items:start}
 .spell-showcase>img{width:54px;height:54px}
@@ -366,7 +368,7 @@ fieldset.choice-field{margin:0;padding:0;border:0;min-width:0}
  .layout-v14 .builder-sidebar .build-tools button{font-size:12px;min-height:30px}
 }
 @media(max-height:820px){
- .layout-v14 .builder-sidebar .build-tools{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+ .layout-v14 .builder-sidebar .build-tools{gap:4px}
  .layout-v14 .builder-sidebar .build-tools button{font-size:10px;padding:4px}
 }
 
@@ -400,6 +402,7 @@ fieldset.choice-field{margin:0;padding:0;border:0;min-width:0}
 .doll-slot.filled{background:radial-gradient(ellipse at 50% 34%,#47567a,#1e2f45 76%)}
 .undo-reset{color:#f0d091}
 
+.spell-controls>.spell-rank-field{grid-column:1/-1}
 .spell-level-buttons button {display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;min-height:44px;padding:4px 1px}
 .spell-level-buttons button small {font-size:10px;font-weight:600;white-space:nowrap;color:var(--gold,#dec282)}
 
@@ -407,4 +410,11 @@ fieldset.choice-field{margin:0;padding:0;border:0;min-width:0}
 .more-menu-panel #support-author[hidden]{display:none}
 .more-menu-panel #support-author:not([hidden]){color:#ecd08c;text-decoration:none}
 #support-author:hover,#support-author:focus-visible {background:#303c57}
-html[lang=en] .spell-level-buttons button small{font-size:10px}
+@media(max-width:980px){
+ .combat-hero-stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:6px}
+ .combat-hero-stats>label{grid-template-rows:16px 27px 19px;grid-template-columns:18px minmax(0,1fr);column-gap:2px}
+ .combat-hero-stats>label>img{width:15px;height:15px}
+ .combat-hero-stats>label>span{grid-area:1/2;font-size:10px;justify-self:start}
+ .combat-hero-stats>label>input{grid-area:2/1/3/-1}
+ .combat-hero-stats>label>output{grid-area:3/1/4/-1}
+}

@@ -41,7 +41,7 @@ try {
  assert('Equipment names fit the panel',!issues.length,issues.map(el=>el.dataset.dollSlot));
  assert('Knight loaded',q('.hero-outline').naturalWidth>0);
  const menu=q('.more-menu');menu.open=true;
- const support=q('#support-author'),other=q('.more-menu-panel [data-tab="codex"]');
+ const support=q('#support-author'),other=q('.more-menu-panel [data-tab="saved"]');
  assert('Support uses normal menu typography',['fontSize','fontWeight','lineHeight','paddingLeft'].every(k=>getComputedStyle(support)[k]===getComputedStyle(other)[k])&&Math.abs(box(support).height-box(other).height)<1,[box(support),box(other)]);
  assert('Menu titles on one line',box(q('.more-menu-panel [data-tab="help"]')).height===box(other).height);
  menu.open=false;

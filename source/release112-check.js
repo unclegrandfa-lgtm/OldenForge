@@ -33,7 +33,7 @@ click('[data-add-skill]');q('#picker-search').value='Логистика';q('#pic
   const a=box(q('.screen-toolbar')),b=box(q('.toolbar-checks input')),c=box(q('[data-link-build]'));
   coords.push([a.left,a.top,b.left,b.top,c.left,c.top]);
   assert(page+' toolbar fits',!q('.screen-toolbar h1')&&box(q('.screen-toolbar').firstElementChild).right<b.left&&c.right<=innerWidth,coords.at(-1));
-  if(page==='artifacts')assert('Catalog spacing',box(q('#artifact-slot')).top-box(q('[data-catalog-mode="sets"]')).bottom>=7);
+  if(page==='artifacts'){const tabs=box(q('[data-catalog-mode="sets"]')),search=box(q('#artifact-search'));assert('Catalog spacing',Math.max(search.top-tabs.bottom,search.left-tabs.right)>=7);}
  }
  assert('Stable toolbar axes',coords.every(x=>x.every((v,i)=>Math.abs(v-coords[0][i])<1.5)),coords);
  tab('build');
@@ -77,7 +77,7 @@ click('[data-add-skill]');q('#picker-search').value='Логистика';q('#pic
  await wait(100);
  assert('English law tooltip',q('#hero-feature-tooltip').textContent.includes('Attack, Defense')&&!/[а-яё]/i.test(q('#hero-feature-tooltip').textContent),q('#hero-feature-tooltip').textContent);
  q('.more-menu').open=true;click('#switch-language');await wait(100);
- if(innerWidth>=1300)assert('Approved wheel diameter',Math.abs(box(q('.wheel')).width-820)<1,box(q('.wheel')).width);
+ const stage=q('.wheel-stage'),available=stage.clientHeight-2*parseFloat(getComputedStyle(stage).paddingTop);if(innerWidth>=1300)assert('Wheel fills available height up to 820px',Math.abs(box(q('.wheel')).width-Math.min(820,available))<1,box(q('.wheel')).width);
  assert('Law icons load',all('.law-tile img').every(im=>im.naturalWidth>0));
  assert('No horizontal overflow',document.documentElement.scrollWidth<=innerWidth);
  if(innerWidth>=1300)assert('Law panel fits',box(q('.law-panel')).bottom<innerHeight,box(q('.law-panel')).bottom);

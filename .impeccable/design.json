@@ -1,0 +1,317 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-30T02:22:43.474Z",
+  "title": "Design System: OldenForge",
+  "extensions": {
+    "colorMeta": {
+      "primary": {
+        "role": "primary",
+        "displayName": "Золото",
+        "canonical": "#d8bd7e",
+        "tonalRamp": [
+          "oklch(15% 0.039 87.3)",
+          "oklch(26% 0.063 87.3)",
+          "oklch(38% 0.081 87.3)",
+          "oklch(49% 0.087 87.3)",
+          "oklch(61% 0.082 87.3)",
+          "oklch(72% 0.067 87.3)",
+          "oklch(84% 0.042 87.3)",
+          "oklch(95% 0.014 87.3)"
+        ]
+      },
+      "active": {
+        "role": "secondary",
+        "displayName": "Выбор",
+        "canonical": "#ead299",
+        "tonalRamp": [
+          "oklch(15% 0.036 87.8)",
+          "oklch(26% 0.057 87.8)",
+          "oklch(38% 0.073 87.8)",
+          "oklch(49% 0.078 87.8)",
+          "oklch(61% 0.074 87.8)",
+          "oklch(72% 0.060 87.8)",
+          "oklch(84% 0.038 87.8)",
+          "oklch(95% 0.012 87.8)"
+        ]
+      },
+      "canvas": {
+        "role": "neutral",
+        "displayName": "Фон",
+        "canonical": "#0e1521",
+        "tonalRamp": [
+          "oklch(15% 0.012 260.9)",
+          "oklch(26% 0.019 260.9)",
+          "oklch(38% 0.025 260.9)",
+          "oklch(49% 0.027 260.9)",
+          "oklch(61% 0.025 260.9)",
+          "oklch(72% 0.021 260.9)",
+          "oklch(84% 0.013 260.9)",
+          "oklch(95% 0.004 260.9)"
+        ]
+      },
+      "header": {
+        "role": "neutral",
+        "displayName": "Шапка",
+        "canonical": "#131e30",
+        "tonalRamp": [
+          "oklch(15% 0.017 259.9)",
+          "oklch(26% 0.028 259.9)",
+          "oklch(38% 0.036 259.9)",
+          "oklch(49% 0.038 259.9)",
+          "oklch(61% 0.036 259.9)",
+          "oklch(72% 0.030 259.9)",
+          "oklch(84% 0.018 259.9)",
+          "oklch(95% 0.006 259.9)"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Панель",
+        "canonical": "#152436",
+        "tonalRamp": [
+          "oklch(15% 0.018 253.7)",
+          "oklch(26% 0.029 253.7)",
+          "oklch(38% 0.037 253.7)",
+          "oklch(49% 0.040 253.7)",
+          "oklch(61% 0.038 253.7)",
+          "oklch(72% 0.031 253.7)",
+          "oklch(84% 0.019 253.7)",
+          "oklch(95% 0.006 253.7)"
+        ]
+      },
+      "catalog": {
+        "role": "neutral",
+        "displayName": "Карточка",
+        "canonical": "#182538",
+        "tonalRamp": [
+          "oklch(15% 0.018 257.8)",
+          "oklch(26% 0.029 257.8)",
+          "oklch(38% 0.037 257.8)",
+          "oklch(49% 0.040 257.8)",
+          "oklch(61% 0.038 257.8)",
+          "oklch(72% 0.031 257.8)",
+          "oklch(84% 0.019 257.8)",
+          "oklch(95% 0.006 257.8)"
+        ]
+      },
+      "field": {
+        "role": "neutral",
+        "displayName": "Поле",
+        "canonical": "#101929",
+        "tonalRamp": [
+          "oklch(15% 0.016 261.5)",
+          "oklch(26% 0.025 261.5)",
+          "oklch(38% 0.032 261.5)",
+          "oklch(49% 0.035 261.5)",
+          "oklch(61% 0.032 261.5)",
+          "oklch(72% 0.027 261.5)",
+          "oklch(84% 0.017 261.5)",
+          "oklch(95% 0.005 261.5)"
+        ]
+      },
+      "frame": {
+        "role": "neutral",
+        "displayName": "Рамка",
+        "canonical": "#354963",
+        "tonalRamp": [
+          "oklch(15% 0.023 255.3)",
+          "oklch(26% 0.037 255.3)",
+          "oklch(38% 0.047 255.3)",
+          "oklch(49% 0.051 255.3)",
+          "oklch(61% 0.048 255.3)",
+          "oklch(72% 0.039 255.3)",
+          "oklch(84% 0.025 255.3)",
+          "oklch(95% 0.008 255.3)"
+        ]
+      },
+      "text": {
+        "role": "neutral",
+        "displayName": "Текст",
+        "canonical": "#dae4f1",
+        "tonalRamp": [
+          "oklch(15% 0.009 254.9)",
+          "oklch(26% 0.015 254.9)",
+          "oklch(38% 0.019 254.9)",
+          "oklch(49% 0.021 254.9)",
+          "oklch(61% 0.020 254.9)",
+          "oklch(72% 0.016 254.9)",
+          "oklch(84% 0.010 254.9)",
+          "oklch(95% 0.003 254.9)"
+        ]
+      },
+      "secondary": {
+        "role": "neutral",
+        "displayName": "Подпись",
+        "canonical": "#afc2d9",
+        "tonalRamp": [
+          "oklch(15% 0.018 253.3)",
+          "oklch(26% 0.028 253.3)",
+          "oklch(38% 0.036 253.3)",
+          "oklch(49% 0.039 253.3)",
+          "oklch(61% 0.036 253.3)",
+          "oklch(72% 0.030 253.3)",
+          "oklch(84% 0.019 253.3)",
+          "oklch(95% 0.006 253.3)"
+        ]
+      },
+      "ally": {
+        "role": "secondary",
+        "displayName": "Союзник",
+        "canonical": "#93dcad",
+        "tonalRamp": [
+          "oklch(15% 0.045 155.4)",
+          "oklch(26% 0.072 155.4)",
+          "oklch(38% 0.092 155.4)",
+          "oklch(49% 0.099 155.4)",
+          "oklch(61% 0.093 155.4)",
+          "oklch(72% 0.076 155.4)",
+          "oklch(84% 0.048 155.4)",
+          "oklch(95% 0.015 155.4)"
+        ]
+      },
+      "enemy": {
+        "role": "secondary",
+        "displayName": "Противник",
+        "canonical": "#ff9799",
+        "tonalRamp": [
+          "oklch(15% 0.057 19.1)",
+          "oklch(26% 0.091 19.1)",
+          "oklch(38% 0.116 19.1)",
+          "oklch(49% 0.125 19.1)",
+          "oklch(61% 0.118 19.1)",
+          "oklch(72% 0.096 19.1)",
+          "oklch(84% 0.060 19.1)",
+          "oklch(95% 0.020 19.1)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "body": {
+        "displayName": "Текст",
+        "purpose": "Описания"
+      },
+      "navigation": {
+        "displayName": "Навигация",
+        "purpose": "Вкладки"
+      },
+      "title": {
+        "displayName": "Заголовок",
+        "purpose": "Окно подробностей"
+      },
+      "label": {
+        "displayName": "Подпись",
+        "purpose": "Пояснения к показателям"
+      }
+    },
+    "shadows": [
+      {
+        "name": "catalog",
+        "value": "0 6px 12px #080f1c52",
+        "purpose": "Панель фильтров"
+      }
+    ],
+    "motion": [
+      {
+        "name": "fast",
+        "value": "130ms ease",
+        "purpose": "Цвет и рамка при наведении"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "max-1360",
+        "value": "1360px"
+      },
+      {
+        "name": "max-1140",
+        "value": "1140px"
+      },
+      {
+        "name": "max-1130",
+        "value": "1130px"
+      },
+      {
+        "name": "max-1000",
+        "value": "1000px"
+      },
+      {
+        "name": "max-980",
+        "value": "980px"
+      },
+      {
+        "name": "max-950",
+        "value": "950px"
+      },
+      {
+        "name": "max-875",
+        "value": "875px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Навигация",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Вкладка энциклопедии",
+      "html": "<button class=\"ds-navigation\" aria-pressed=\"true\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 5q0-2 2-2h13v18H6a2 2 0 0 1-2-2Zm0 14q0-2 2-2h13M9 3v9l2.5-2L14 12V3\"/></svg> Энциклопедия</button>",
+      "css": ".ds-navigation{box-sizing:border-box;font:500 13px Montserrat,Arial,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;color:#dae4f1;background:#182538;border:1px solid #354963;border-radius:6px;max-width:100%;background:#302f34;color:#ead299;border-color:#99824d;height:42px;padding:0 12px}.ds-navigation{cursor:pointer;transition:border-color 130ms ease}.ds-navigation:hover{border-color:#d8bd7e}.ds-navigation:focus-visible{outline:2px solid #f1ce89;outline-offset:2px}.ds-navigation:active{border-color:#ead299;background:#263850;color:#ead299}@media(prefers-reduced-motion:reduce){.ds-navigation{transition:none}}"
+    },
+    {
+      "name": "Сохранить",
+      "kind": "button",
+      "refersTo": "action",
+      "description": "Сохранение сценария",
+      "html": "<button class=\"ds-action\" aria-label=\"Сохранить\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 3h12l4 4v14H4z M8 3v6h7V3M8 21v-8h8v8\"/></svg></button>",
+      "css": ".ds-action{box-sizing:border-box;font:500 13px Montserrat,Arial,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;color:#dae4f1;background:#182538;border:1px solid #354963;border-radius:6px;max-width:100%;background:#d8bd7e;color:#101929;width:38px;height:38px}.ds-action{cursor:pointer;transition:border-color 130ms ease}.ds-action:hover{border-color:#d8bd7e}.ds-action:focus-visible{outline:2px solid #f1ce89;outline-offset:2px}.ds-action:active{border-color:#ead299;background:#263850;color:#ead299}@media(prefers-reduced-motion:reduce){.ds-action{transition:none}}"
+    },
+    {
+      "name": "Поиск",
+      "kind": "input",
+      "refersTo": "search",
+      "description": "Поиск по названию или эффекту",
+      "html": "<input class=\"ds-search\" type=\"search\" aria-label=\"Поиск\" value=\"Некромантия\">",
+      "css": ".ds-search{box-sizing:border-box;font:500 13px Montserrat,Arial,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;color:#dae4f1;background:#182538;border:1px solid #354963;border-radius:6px;max-width:100%;background:#101929;height:36px;padding:0 12px}.ds-search{cursor:text;transition:border-color 130ms ease}.ds-search:hover{border-color:#d8bd7e}.ds-search:focus-visible{outline:2px solid #f1ce89;outline-offset:2px}.ds-search:active{border-color:#ead299;background:#263850;color:#ead299}@media(prefers-reduced-motion:reduce){.ds-search{transition:none}}"
+    },
+    {
+      "name": "Карточка",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Переход к навыку",
+      "html": "<button class=\"ds-card\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 2.5a9.5 9.5 0 1 1 0 19 9.5 9.5 0 1 1 0-19Zm0 6 3.5 3.5-3.5 3.5L8.5 12 12 8.5ZM12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21\"/></svg><span><b>Нападение I</b><br>Урон обычных атак +10%</span></button>",
+      "css": ".ds-card{box-sizing:border-box;font:500 13px Montserrat,Arial,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;color:#dae4f1;background:#182538;border:1px solid #354963;border-radius:6px;max-width:100%;text-align:left;padding:14px;border-radius:7px;line-height:1.55}.ds-card{cursor:pointer;transition:border-color 130ms ease}.ds-card:hover{border-color:#d8bd7e}.ds-card:focus-visible{outline:2px solid #f1ce89;outline-offset:2px}.ds-card:active{border-color:#ead299;background:#263850;color:#ead299}@media(prefers-reduced-motion:reduce){.ds-card{transition:none}}"
+    },
+    {
+      "name": "Подробности",
+      "kind": "custom",
+      "refersTo": "dialog",
+      "description": "Шапка окна подробностей",
+      "html": "<section class=\"ds-dialog\"><strong>Нападение II</strong><button aria-label=\"Закрыть\"><svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"m6 6 12 12M6 18 18 6\"/></svg></button></section>",
+      "css": ".ds-dialog{box-sizing:border-box;font:500 13px Montserrat,Arial,sans-serif;display:inline-flex;align-items:center;justify-content:center;gap:8px;color:#dae4f1;background:#182538;border:1px solid #354963;border-radius:6px;max-width:100%;padding:16px;border-radius:12px;width:min(840px,100%);justify-content:space-between;font-size:22px; background:#142034}.ds-dialog button{cursor:pointer;transition:border-color 130ms ease}.ds-dialog button{background:#182538;border:1px solid #354963;color:#d8bd7e;padding:6px;border-radius:6px}.ds-dialog button:hover{border-color:#d8bd7e}.ds-dialog button:focus-visible{outline:2px solid #f1ce89;outline-offset:2px}.ds-dialog button:active{border-color:#ead299;background:#263850;color:#ead299}@media(prefers-reduced-motion:reduce){.ds-dialog button{transition:none}}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Мастерская героя",
+    "overview": "Пользователь собирает героя и сразу видит, как выбор меняет результат. Синие поверхности отделяют рабочие области. Золото ведёт взгляд к выбранному разделу и ключевым цифрам.",
+    "keyCharacteristics": [
+      "Сопоставимые показатели стоят на одной линии.",
+      "Иконки управления имеют единый контур. Игровые иллюстрации сохраняют цвет и детали.",
+      "Расчёт виден сразу. Объяснение открывается по запросу."
+    ],
+    "rules": [],
+    "dos": [
+      "В карточках существ совмещай левый и верхний отступы портрета. Внутри рамки оставляй 12 px, при ширине до 1140 px — 8 px. Три формы ранга делят строки характеристик и способностей.",
+      "Показывай сравнение при наведении и фокусе только для экипировки. Выбор навыков и перков оставляй без всплывающих прогнозов. Рядом с текущим и будущим значениями указывай разницу со знаком.",
+      "Подгоняй колесо по обеим осям свободного места. Настройки боя раскрывай внутри колонки каждого отряда. Сохраняй прогноз видимым.",
+      "Проверяй оба языка, узкое окно и длинные игровые названия.",
+      "Скрывай полосы прокрутки и обозначай продолжение текста плавным затуханием у края.",
+      "Показывай базовые значения и итог с бонусами раздельно.",
+      "Сохраняй видимые подписи и горячие клавиши при обновлении значков."
+    ],
+    "donts": [
+      "Не заменяй команды символами из шрифтов или эмодзи.",
+      "Не дублируй название активного раздела над рабочей областью.",
+      "Не перезапускай анимацию всей страницы после изменения одного параметра."
+    ]
+  }
+}

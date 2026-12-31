@@ -21,7 +21,7 @@ internal sealed class ForgeWindow : Form
     private const string Origin = "https://oldenforge.local/";
     public ForgeWindow()
     {
-        Text = "OldenForge 1.12.6 — Мастерская героя";
+        Text = "OldenForge 1.14.1 — Мастерская героя";
         StartPosition = FormStartPosition.CenterScreen;
         Size = new Size(1250, 1300);
         MinimumSize = new Size(800, 620);
@@ -106,7 +106,7 @@ internal sealed class ForgeWindow : Form
             if (action == "language")
             {
                 english = data.ContainsKey("language") && Convert.ToString(data["language"]) == "en";
-                Text = "OldenForge 1.12.6 — " + (english ? "Hero Workshop" : "Мастерская героя");
+                Text = "OldenForge 1.14.1 — " + (english ? "Hero Workshop" : "Мастерская героя");
                 return;
             }
             if (action == "checkUpdate")
@@ -116,7 +116,7 @@ internal sealed class ForgeWindow : Form
                     ServicePointManager.SecurityProtocol |= SecurityProtocolType.Tls12;
                     using (var client = new UpdateClient())
                     {
-                        client.Headers[HttpRequestHeader.UserAgent] = "OldenForge/1.12.6";
+                        client.Headers[HttpRequestHeader.UserAgent] = "OldenForge/1.14.1";
                         string response;
                         using (var stream = await client.OpenReadTaskAsync(new Uri("https://olden-era.gameatlas.games/content/olden-era/v1/manifest.json")))
                         using (var bytes = new MemoryStream())

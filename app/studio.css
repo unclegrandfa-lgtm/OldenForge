@@ -64,8 +64,8 @@
 .builder-viewbar .wheel-zoom button{width:27px;padding:0;font-size:19px;display:grid;place-items:center;line-height:1}
 .wheel-zoom span{color:#8da58b;font-size:11px;width:42px;text-align:center}
 .builder-canvas{position:relative;flex:1;min-height:0;overflow:hidden}
-.layout-v14 .builder-canvas .wheel-stage{height:100%;width:100%;overflow:auto;display:grid;place-items:start center;box-sizing:border-box;padding:12px;container-type:normal;scrollbar-width:thin;scrollbar-color:#536087 transparent}
-.layout-v14 .builder-canvas .wheel{flex:none;width:min(var(--wheel-size),100%);height:auto;aspect-ratio:1;min-width:0;max-width:none;container-type:inline-size;margin:auto;box-sizing:border-box}
+.layout-v14 .builder-canvas .wheel-stage{height:100%;width:100%;overflow:auto;display:grid;place-items:start;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);box-sizing:border-box;padding:12px;container-type:size;scrollbar-width:thin;scrollbar-color:#536087 transparent}
+.layout-v14 .builder-canvas .wheel{flex:none;width:calc(min(820px,100cqw,100cqh)*var(--wheel-scale,1));height:auto;aspect-ratio:1;min-width:0;max-width:none;container-type:inline-size;margin:auto;box-sizing:border-box}
 .focused-skill{display:flex;gap:10px;align-items:center;padding:9px 13px;border-top:1px solid #384867;min-height:63px;max-height:90px;box-sizing:border-box;flex:none}
 .focused-skill>img{height:38px;width:38px;object-fit:contain;flex:none}
 .focused-skill>div{min-width:0;flex:1}
@@ -142,7 +142,7 @@
 .artifact-art>img{position:absolute;inset:0;margin:auto;width:100%;height:100%;max-width:52px;max-height:52px;min-width:0;min-height:0;object-fit:contain}
 .artifact-tile>strong{flex:none}
 @media(max-height:560px){.artifact-library-head h2{display:none}}
-@media(max-height:600px){.artifact-tile{padding:3px;gap:2px}.builder-sidebar .build-tools{position:sticky;bottom:0;background:#152436;z-index:2}}
+@media(max-height:600px){.artifact-tile{padding:3px;gap:2px}}
 .delta-zero{display:none!important}
 .builder-sidebar .editable-stat{height:28px;line-height:1.15}
 .builder-sidebar .editable-stat output{white-space:nowrap}

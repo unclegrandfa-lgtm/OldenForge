@@ -14,11 +14,15 @@ try {
  await wait(180);assert('Level 50 accepts skills and perks',snapshot().sides[0].level===50&&snapshot().sides[0].skills['skill-logistic']===2);
  tab('battle');change(q('[data-field="level"][data-side="0"]'),13);
  await wait(180);assert('Battle preview leaves build level intact',snapshot().sides[0].level===50);
- tab('magic');assert('Mana shown for effective rank',q('.spell-result').textContent.includes('Расход маны · ур.'));
+ tab('magic');assert('Mana shown for effective rank',q('.spell-showcase .mana-price')?.textContent.includes('маны'));
  assert('Spell power input advances by one',q('[data-magic="power"]').step==='1');
- assert('Mana in comparison table',q('.spell-levels th:last-child')?.textContent==='Мана');
+ assert('Comparison puts mana after rank',q('.spell-levels td:first-child .mana-price')?.textContent.includes('маны')&&q('.spell-levels th:last-child')?.textContent!=='Мана');
  click('[data-magic-school="space"]');click('[data-spell="space-8-magic-carapace"]');
- assert('Rank-specific costs visible',all('[data-magic-level] small').map(x=>parseInt(x.textContent)).join(',')==='18,14,14,14', q('.spell-level-buttons')?.textContent);
+ assert('Level buttons only show level',!q('[data-magic-level] small'));
+ for(const [index,cost] of [18,14,14,14].entries()){
+  click('[data-magic-level="'+(index+1)+'"]');
+  assert('Mana at rank '+(index+1),parseInt(q('.spell-showcase .mana-price').textContent)===cost);
+ }
  tab('artifacts');click('[data-catalog-mode="sets"]');
  click('[data-equip-set="angelic_alliance_item_set"]');await wait(180);
  assert('All Angelic Alliance pieces equipped',DB.artifacts.filter(a=>a.setId==='angelic_alliance_item_set').every(a=>Object.values(snapshot().sides[0].equipment).includes(a.slug)));
